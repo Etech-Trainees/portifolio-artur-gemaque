@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en"><head><script data-offline-resolve="1">(function(){
+var ASSET_MAP = {"https://www.jhey.dev/": "assets/4cd89ed4a31ea987_file.html", "https://www.jhey.dev/_astro/fonts/67b75d7bc446d8f1.woff2": "assets/65853e4749f10992_67b75d7bc446d8f1.woff2", "https://www.jhey.dev/_astro/fonts/bbfe07316449c17c.woff2": "assets/2dc6ebbc8458b345_bbfe07316449c17c.woff2", "https://www.jhey.dev/_astro/fonts/1a1fc2eef5b77571.woff2": "assets/ebba52acdbd26668_1a1fc2eef5b77571.woff2", "https://www.jhey.dev/_astro/fonts/4ef51e824ae0457a.woff2": "assets/074e683a6e112bca_4ef51e824ae0457a.woff2", "https://www.jhey.dev/_astro/fonts/ab406b10c6d4c446.woff2": "assets/7b524c44f07cd7d0_ab406b10c6d4c446.woff2", "https://www.jhey.dev/_astro/fonts/f1ca978fcc99595e.woff2": "assets/c864a1c650c8e8b1_f1ca978fcc99595e.woff2", "https://www.jhey.dev/_astro/fonts/807789ff2fc8560e.woff2": "assets/ee560ac05f436371_807789ff2fc8560e.woff2", "https://www.jhey.dev/_astro/fonts/aaaed8c49a9adc4f.woff2": "assets/0e33f20edb8f45c6_aaaed8c49a9adc4f.woff2", "https://www.jhey.dev/_astro/fonts/506e3ac255d1705a.woff2": "assets/fcb8651977c3d752_506e3ac255d1705a.woff2", "https://www.jhey.dev/_astro/fonts/27d11f540a05086b.woff2": "assets/075303476259e303_27d11f540a05086b.woff2", "https://www.jhey.dev/_astro/fonts/3318e8bb83008fbd.woff2": "assets/e6be4e3f3cfa2c14_3318e8bb83008fbd.woff2", "https://www.jhey.dev/_astro/fonts/b77ed88846045e35.woff2": "assets/16f6d2b24e0de89c_b77ed88846045e35.woff2", "https://www.jhey.dev/_astro/fonts/c0cfa0649def90cf.woff2": "assets/3c05d9f2f8b54431_c0cfa0649def90cf.woff2", "https://www.jhey.dev/_astro/index.7-v9_7Hl.css": "assets/4690c78b1c5e12b5_index.7-v9_7Hl.css", "https://www.jhey.dev/_astro/fonts/008d67fd73a4c01b.woff2": "assets/1b8adf841c0a4927_008d67fd73a4c01b.woff2", "https://www.jhey.dev/_astro/fonts/3223277add763a3c.woff2": "assets/0b67f38a07ad09e7_3223277add763a3c.woff2", "https://cdn.weatherapi.com/weather/64x64/day/113.png": "assets/c41ab18357bc252e_113.png", "https://www.jhey.dev/_astro/fonts/7d8a942e49c358b9.woff2": "assets/6e1d78b703abf8af_7d8a942e49c358b9.woff2", "https://www.jhey.dev/_astro/fonts/233f952ab2955996.woff2": "assets/48a0c2503a9c8ec4_233f952ab2955996.woff2", "https://www.jhey.dev/_astro/fonts/166a772b1a474934.woff2": "assets/126bbff8867e6af5_166a772b1a474934.woff2", "https://www.jhey.dev/_astro/fonts/743ba8c5de9b8da2.woff2": "assets/64a7889c9fdcc161_743ba8c5de9b8da2.woff2", "https://www.jhey.dev/_astro/fonts/863c6d4ebf55aa09.woff2": "assets/351ea309178c21f5_863c6d4ebf55aa09.woff2", "https://www.jhey.dev/_server-islands/Status?e=default&p=&s=%7B%7D": "assets/11a17ce4a67315c6_Status.html", "https://cdn.weatherapi.com/weather/64x64/night/296.png": "assets/09a69d225c2caa60_296.png", "https://www.jhey.dev/_astro/Status.astro_astro_type_script_index_0_lang.mLahED1g.js": "assets/755124aaad31ab3c_Status.astro_astro_type_script.js", "https://x.com/jh3yy/status/1937200950567195036": "assets/5134d3320849d6b7_1937200950567195036.html", "https://www.jhey.dev/manifest.json": "assets/d8d4c9830b6c3931_manifest.json", "https://open.spotify.com/track/4gMgiXfqyzZLMhsksGmbQV": "assets/6436ee1fa9e0df3a_4gMgiXfqyzZLMhsksGmbQV.html", "https://www.jhey.dev/icons/apple-touch-icon.png": "assets/e0afcf3808be97c6_apple-touch-icon.png", "https://x.com/intent/follow?screen_name=jh3yy": "assets/6863a33ff62f8e33_follow.html", "https://www.jhey.dev/icons/favicon-32x32.png": "assets/3b67137b896d497d_favicon-32x32.png", "https://www.jhey.dev/icons/favicon.svg": "assets/65b8228db1734bc8_favicon.svg"};
+// Pre-populate path+query keys: when opened via file://, JS
+// resolves '/foo.js' against file://… so we lose the original
+// origin. Indexing by pathname+search lets the lookup succeed.
+var _add = {};
+for (var _k in ASSET_MAP) {
+  try { var _u = new URL(_k); _add[_u.pathname + _u.search] = ASSET_MAP[_k]; }
+  catch(e){}
+}
+for (var _k in _add) if (!ASSET_MAP[_k]) ASSET_MAP[_k] = _add[_k];
+function resolveLocal(u){
+  if (!u || typeof u !== 'string') return null;
+  if (u.indexOf('data:') === 0 || u.indexOf('blob:') === 0) return null;
+  if (ASSET_MAP[u]) return ASSET_MAP[u];
+  try {
+    var url = new URL(u, location.href);
+    var pq = url.pathname + url.search;
+    if (ASSET_MAP[pq]) return ASSET_MAP[pq];
+    // Next.js image optimization wrapper — peel the inner CDN URL
+    if (/_next\/image$/.test(url.pathname)) {
+      var t = url.searchParams.get('url');
+      if (t) {
+        var dec = decodeURIComponent(t);
+        if (ASSET_MAP[dec]) return ASSET_MAP[dec];
+        var bare = dec.split('?')[0];
+        for (var k in ASSET_MAP) {
+          if (k.split('?')[0] === bare) return ASSET_MAP[k];
+        }
+      }
+    }
+  } catch(e){}
+  return null;
+}
+function rewriteSrcset(s){
+  if (!s || typeof s !== 'string') return s;
+  return s.split(',').map(function(it){
+    var p = it.trim().split(/\s+/);
+    var loc = resolveLocal(p[0]);
+    if (loc) p[0] = loc;
+    return p.join(' ');
+  }).join(', ');
+}
+// Patch property setters: el.src = '...' / el.href = '...'
+// IMPORTANT: skip rewrite when the element has crossOrigin set.
+// WebGL textures (UnicornStudio, Three.js, etc.) are loaded via
+//   img.crossOrigin = 'anonymous'; img.src = 'https://cdn/...'
+// and consumed via gl.texImage2D. file:// resources have no CORS
+// headers, so rewriting to local makes WebGL reject the texture
+// (Access blocked by CORS policy → black/missing 3D scene).
+// Better to keep the original URL: works online, fails offline,
+// matches non-patched behaviour.
+function patchSetter(klass, prop, transform){
+  if (!klass || !klass.prototype) return;
+  var desc = Object.getOwnPropertyDescriptor(klass.prototype, prop);
+  if (!desc || !desc.set) return;
+  Object.defineProperty(klass.prototype, prop, {
+    configurable: true,
+    get: desc.get,
+    set: function(v){
+      try {
+        if (this.crossOrigin) {
+          /* preserve cross-origin URL — see comment above */
+        } else if (transform === 'srcset') {
+          v = rewriteSrcset(v);
+        } else {
+          var loc = resolveLocal(v); if (loc) v = loc;
+        }
+      } catch(e){}
+      desc.set.call(this, v);
+    }
+  });
+}
+patchSetter(window.HTMLScriptElement, 'src');
+patchSetter(window.HTMLLinkElement, 'href');
+patchSetter(window.HTMLImageElement, 'src');
+patchSetter(window.HTMLImageElement, 'srcset', 'srcset');
+patchSetter(window.HTMLSourceElement, 'src');
+patchSetter(window.HTMLSourceElement, 'srcset', 'srcset');
+patchSetter(window.HTMLMediaElement, 'src');
+patchSetter(window.HTMLIFrameElement, 'src');
+// Patch setAttribute too — some libs use it instead of property set
+var _setAttr = Element.prototype.setAttribute;
+Element.prototype.setAttribute = function(name, value){
+  try {
+    if (typeof value === 'string' && !this.crossOrigin) {
+      if (name === 'src' || name === 'href') {
+        var loc = resolveLocal(value);
+        if (loc) value = loc;
+      } else if (name === 'srcset') {
+        value = rewriteSrcset(value);
+      }
+    }
+  } catch(e){}
+  return _setAttr.call(this, name, value);
+};
+// Expose for the late-init script in body
+window.__resolveLocal = resolveLocal;
+window.__rewriteSrcset = rewriteSrcset;
+})();</script><title>Artur Gemaque - Portfolio</title><meta charset="utf-8"/><meta content="Artur Gemaque - Aerospace Engineering, AI & Automation Portfolio" name="description" property="og:description"/><meta content="IE=edge" http-equiv="X-UA-Compatible"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#000" name="theme-color"/><link href="assets/d8d4c9830b6c3931_manifest.json" rel="manifest"/><link href="assets/3b67137b896d497d_favicon-32x32.png" rel="icon" sizes="16x16" type="image/png"/><link href="assets/3b67137b896d497d_favicon-32x32.png" rel="shortcut icon"/><link href="assets/e0afcf3808be97c6_apple-touch-icon.png" rel="apple-touch-icon"/><link href="assets/65b8228db1734bc8_favicon.svg" rel="icon" type="image/svg+xml"/><meta content="Astro" name="generator"/><meta content="Jhey Tompkins" property="og:site_name"/><meta content="Jhey Tompkins" property="og:title"/><meta content="Jhey Tompkins" name="author"/><meta content="https://jhey.vercel.app/api/og" name="image"/><meta content="https://jhey.vercel.app/api/og" name="image" property="og:image"/><meta content="https://jhey.vercel.app/api/og" name="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="website" property="og:type"/><meta content="https://jhey.dev/" property="og:url"/><meta content="Jhey Tompkins" name="twitter:title"/><meta content="Design Engineer, Craftsman, Speaker, Educator." name="twitter:description"/><meta content="https://jhey.vercel.app/api/og" name="twitter:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="@jh3yy" name="twitter:creator"/><link as="font" href="assets/65853e4749f10992_67b75d7bc446d8f1.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/e6be4e3f3cfa2c14_3318e8bb83008fbd.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/6e1d78b703abf8af_7d8a942e49c358b9.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/7b524c44f07cd7d0_ab406b10c6d4c446.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/64a7889c9fdcc161_743ba8c5de9b8da2.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/fcb8651977c3d752_506e3ac255d1705a.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/351ea309178c21f5_863c6d4ebf55aa09.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/2dc6ebbc8458b345_bbfe07316449c17c.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/ebba52acdbd26668_1a1fc2eef5b77571.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/ee560ac05f436371_807789ff2fc8560e.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/074e683a6e112bca_4ef51e824ae0457a.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/16f6d2b24e0de89c_b77ed88846045e35.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/3c05d9f2f8b54431_c0cfa0649def90cf.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/48a0c2503a9c8ec4_233f952ab2955996.woff2" rel="preload" type="font/woff2"/><style>@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/65853e4749f10992_67b75d7bc446d8f1.woff2") format("woff2");font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-weight:400;font-style:italic;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/e6be4e3f3cfa2c14_3318e8bb83008fbd.woff2") format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-weight:400;font-style:italic;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/6e1d78b703abf8af_7d8a942e49c358b9.woff2") format("woff2");font-display:swap;unicode-range:U+1F00-1FFF;font-weight:400;font-style:italic;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/7b524c44f07cd7d0_ab406b10c6d4c446.woff2") format("woff2");font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-weight:400;font-style:italic;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/64a7889c9fdcc161_743ba8c5de9b8da2.woff2") format("woff2");font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-weight:400;font-style:italic;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/fcb8651977c3d752_506e3ac255d1705a.woff2") format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-weight:400;font-style:italic;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/351ea309178c21f5_863c6d4ebf55aa09.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:italic;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/2dc6ebbc8458b345_bbfe07316449c17c.woff2") format("woff2");font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-weight:400;font-style:normal;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/ebba52acdbd26668_1a1fc2eef5b77571.woff2") format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-weight:400;font-style:normal;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/ee560ac05f436371_807789ff2fc8560e.woff2") format("woff2");font-display:swap;unicode-range:U+1F00-1FFF;font-weight:400;font-style:normal;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/074e683a6e112bca_4ef51e824ae0457a.woff2") format("woff2");font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-weight:400;font-style:normal;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/16f6d2b24e0de89c_b77ed88846045e35.woff2") format("woff2");font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-weight:400;font-style:normal;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/3c05d9f2f8b54431_c0cfa0649def90cf.woff2") format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-weight:400;font-style:normal;}@font-face{font-family:Inter-280267e3536fdc11;src:url("assets/48a0c2503a9c8ec4_233f952ab2955996.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Inter-280267e3536fdc11 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:italic;size-adjust:134.2826%;ascent-override:72.1426%;descent-override:17.9629%;line-gap-override:0%;}@font-face{font-family:"Inter-280267e3536fdc11 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:134.2826%;ascent-override:72.1426%;descent-override:17.9629%;line-gap-override:0%;}:root{--font-sans:Inter-280267e3536fdc11,"Inter-280267e3536fdc11 fallback: Arial",sans-serif;}</style><link as="font" href="assets/075303476259e303_27d11f540a05086b.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/0b67f38a07ad09e7_3223277add763a3c.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/126bbff8867e6af5_166a772b1a474934.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/0e33f20edb8f45c6_aaaed8c49a9adc4f.woff2" rel="preload" type="font/woff2"/><style>@font-face{font-family:"DM Serif Text-06c75f9b58f80d38";src:url("assets/075303476259e303_27d11f540a05086b.woff2") format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-weight:400;font-style:italic;}@font-face{font-family:"DM Serif Text-06c75f9b58f80d38";src:url("assets/0b67f38a07ad09e7_3223277add763a3c.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:italic;}@font-face{font-family:"DM Serif Text-06c75f9b58f80d38";src:url("assets/126bbff8867e6af5_166a772b1a474934.woff2") format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-weight:400;font-style:normal;}@font-face{font-family:"DM Serif Text-06c75f9b58f80d38";src:url("assets/0e33f20edb8f45c6_aaaed8c49a9adc4f.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"DM Serif Text-06c75f9b58f80d38 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:italic;size-adjust:129.2057%;ascent-override:80.1822%;descent-override:25.9276%;line-gap-override:0%;}@font-face{font-family:"DM Serif Text-06c75f9b58f80d38 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:129.2057%;ascent-override:80.1822%;descent-override:25.9276%;line-gap-override:0%;}:root{--font-serif:"DM Serif Text-06c75f9b58f80d38","DM Serif Text-06c75f9b58f80d38 fallback: Arial",sans-serif;}</style><link as="font" href="assets/c864a1c650c8e8b1_f1ca978fcc99595e.woff2" rel="preload" type="font/woff2"/><link as="font" href="assets/1b8adf841c0a4927_008d67fd73a4c01b.woff2" rel="preload" type="font/woff2"/><style>@font-face{font-family:Doto-bb558af012af430a;src:url("assets/c864a1c650c8e8b1_f1ca978fcc99595e.woff2") format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-weight:400;font-style:normal;}@font-face{font-family:Doto-bb558af012af430a;src:url("assets/1b8adf841c0a4927_008d67fd73a4c01b.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Doto-bb558af012af430a fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:115.7468%;ascent-override:82.0757%;descent-override:21.5989%;line-gap-override:0%;}:root{--font-mono:Doto-bb558af012af430a,"Doto-bb558af012af430a fallback: Arial",sans-serif;}</style><script defer="" src="/_vercel/insights/script.js"></script><style data-offline="1">/* offline: ensure content is visible regardless of JS init state */
+html,body{opacity:1!important;visibility:visible!important}
+.page-loader,.site-loader,[class*='loading-screen'],[id*='loading-screen']{display:none!important}
+</style></head><body class="font-sans min-h-screen"><vercel-analytics data-params="{}" data-pathname="/" data-props="{}"></vercel-analytics> <script type="module">var f="@vercel/analytics",l="1.5.0",w=()=>{window.va||(window.va=function(...r){(window.vaq=window.vaq||[]).push(r)})};function d(){return typeof window<"u"}function u(){try{const e="production"}catch{}return"production"}function v(e="auto"){if(e==="auto"){window.vam=u();return}window.vam=e}function m(){return(d()?window.vam:u())||"production"}function c(){return m()==="development"}function b(e,r){if(!e||!r)return e;let n=e;try{const t=Object.entries(r);for(const[a,i]of t)if(!Array.isArray(i)){const o=s(i);o.test(n)&&(n=n.replace(o,`/[${a}]`))}for(const[a,i]of t)if(Array.isArray(i)){const o=s(i.join("/"));o.test(n)&&(n=n.replace(o,`/[...${a}]`))}return n}catch{return e}}function s(e){return new RegExp(`/${h(e)}(?=[/?#]|$)`)}function h(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}function y(e){return e.scriptSrc?e.scriptSrc:c()?"https://va.vercel-scripts.com/v1/script.debug.js":e.basePath?`${e.basePath}/insights/script.js`:"/_vercel/insights/script.js"}function g(e={debug:!0}){var r;if(!d())return;v(e.mode),w(),e.beforeSend&&((r=window.va)==null||r.call(window,"beforeSend",e.beforeSend));const n=y(e);if(document.head.querySelector(`script[src*="${n}"]`))return;const t=document.createElement("script");t.src=n,t.defer=!0,t.dataset.sdkn=f+(e.framework?`/${e.framework}`:""),t.dataset.sdkv=l,e.disableAutoTrack&&(t.dataset.disableAutoTrack="1"),e.endpoint?t.dataset.endpoint=e.endpoint:e.basePath&&(t.dataset.endpoint=`${e.basePath}/insights`),e.dsn&&(t.dataset.dsn=e.dsn),t.onerror=()=>{const a=c()?"Please check if any ad blockers are enabled and try again.":"Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information.";console.log(`[Vercel Web Analytics] Failed to load script from ${n}. ${a}`)},c()&&e.debug===!1&&(t.dataset.debug="false"),document.head.appendChild(t)}function p({route:e,path:r}){var n;(n=window.va)==null||n.call(window,"pageview",{route:e,path:r})}function k(){try{return}catch{}}customElements.define("vercel-analytics",class extends HTMLElement{constructor(){super();try{const r=JSON.parse(this.dataset.props??"{}"),n=JSON.parse(this.dataset.params??"{}");g({...r,disableAutoTrack:!0,framework:"astro",basePath:k(),beforeSend:window.webAnalyticsBeforeSend});const t=this.dataset.pathname;p({route:b(t??"",n),path:t})}catch(r){throw new Error(`Failed to parse WebAnalytics properties: ${r}`)}}});</script><link href="assets/4690c78b1c5e12b5_index.7-v9_7Hl.css" rel="stylesheet"/><script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+		var script = document.createElement('script');
+		script.defer = true;
+		script.src = '/_vercel/insights/script.js';
+		var head = document.querySelector('head');
+		head.appendChild(script);
+	</script><link as="fetch" href="assets/11a17ce4a67315c6_Status.html" rel="preload"/> 
+<nav class="p-2 top-0 bg-bg fixed flex items-center gap-4 w-full z-50 overflow-auto border-b border-gray-800/50 backdrop-blur-sm"> 
+    <a class="w-10 h-10 text-text-1 grid place-items-center rounded-md hover:text-[canvasText]" href="#hero"> 
+        <svg class="w-[85%]" fill="none" viewbox="0 0 969 955" xmlns="http://www.w3.org/2000/svg"> 
+            <circle cx="161.191" cy="320.191" r="133.191" stroke="currentColor" stroke-width="20"></circle> 
+            <circle cx="806.809" cy="320.191" r="133.191" stroke="currentColor" stroke-width="20"></circle>
+            <circle cx="695.019" cy="587.733" fill="currentColor" r="31.4016"></circle>
+            <circle cx="272.981" cy="587.733" fill="currentColor" r="31.4016"></circle>
+            <path d="M564.388 712.083C564.388 743.994 526.035 779.911 483.372 779.911C440.709 779.911 402.356 743.994 402.356 712.083C402.356 680.173 440.709 664.353 483.372 664.353C526.035 664.353 564.388 680.173 564.388 712.083Z" fill="currentColor"></path>
+            <rect fill="#FF1E1E" height="51.4986" width="343.468" x="310.42" y="448.31"></rect>
+            <path clip-rule="evenodd" d="M745.643 288.24C815.368 344.185 854.539 432.623 854.539 511.741H614.938V454.652C614.938 433.113 597.477 415.652 575.938 415.652H388.37C366.831 415.652 349.37 433.113 349.37 454.652V511.741L110.949 511.741C110.949 432.623 150.12 344.185 219.845 288.24C289.57 232.295 384.138 200.865 482.744 200.865C581.35 200.865 675.918 232.295 745.643 288.24Z" fill="currentColor" fill-rule="evenodd"></path>
+        </svg> 
+    </a> 
+    <div class="flex gap-6 text-sm font-mono uppercase ml-4">
+        <a href="#hero" class="hover:text-red-400 transition-colors">Hero</a>
+        <a href="#sobre-mim" class="hover:text-red-400 transition-colors">Sobre Mim</a>
+        <a href="#servicos" class="hover:text-red-400 transition-colors">Serviços</a>
+        <a href="#projetos" class="hover:text-red-400 transition-colors">Projetos</a>
+        <a href="#eventos-premios" class="hover:text-red-400 transition-colors">Eventos & Prêmios</a>
+        <a href="#formacao" class="hover:text-red-400 transition-colors">Formação</a>
+        <a href="#contato" class="hover:text-red-400 transition-colors">Contato</a>
+    </div>
+</nav>
+
+<div class="mt-20">
+    <!-- Hero Section -->
+    <section id="hero" class="motion-safe:animate-[reveal_0.35s_ease-out_0.5s_both] [--translate-from-y:1rem] w-content mx-auto flex-1 flex flex-col justify-center items-start max-w-max-content py-20 min-h-[80vh]"> 
+        <header class="text-balance [&_p:first-of-type]:leading-none [&_p:first-of-type]:font-[600] [&_p:first-of-type]:letter-spacing-[-0.5px] [&_p:first-of-type]:font-serif [&_p:first-of-type]:[--font-level:3.8] [--font-size-min:20] [&_p:first-of-type]:mb-2 mb-6 w-full text-center sm:text-left"> 
+            <p class="text-fluid">Artur Gemaque</p> 
+            <h1 class="font-mono font-[600] text-sm uppercase mt-4 text-red-400">Aerospace Engineering | Innovation Ecosystems | AI & Automation</h1> 
+        </header> 
+        <main class="w-full flex justify-center sm:justify-start"> 
+            <div class="[&_p]:mb-4 [&_p:last-of-type]:italic max-w-[70%]"> 
+                <p>Hello, my name is Artur. I am an Aerospace Engineering student at UFSC with a background in the Brazilian innovation ecosystem.</p>
+                <p>My experience ranges from mapping startup communities and organizing international robotics hackathons to implementing AI-powered automation in industrial environments.</p>
+                <p>— Joinville, SC - Brazil.</p>
+            </div> 
+        </main> 
+    </section>
+
+    <!-- Sobre Mim Section -->
+    <section id="sobre-mim" class="w-content mx-auto flex-col justify-center items-start max-w-max-content py-20 w-full border-t border-gray-800">
+        <h2 class="font-mono font-[600] text-sm uppercase mb-10 text-gray-600 tracking-wider">1. Sobre Mim</h2>
+        <div class="flex flex-col gap-8 w-full max-w-[80%] mx-auto">
+            <p class="text-lg font-sans font-medium">I didn't start my journey aiming to be a "specialist in innovation ecosystems."</p>
+            <p class="text-base font-sans text-gray-300">While mapping Joinville's startup landscape at Join.Valle, I realized I wasn't just working at any side project; I was responsible for mapping the city's entire startup ecosystem. This gave me an understanding of how innovation ecosystems are built — not from the top down, but through communities, data, and deliberate connections.</p>
+            <p class="text-base font-sans text-gray-300">At the same time, I was inside the university's aerospace competition team, Kosmos Rocketry, writing Python scripts for structural and aerodynamic analysis.</p>
+            <p class="text-base font-sans text-gray-300">My path led me through Fab Lab Joinville, organizing the Le Robot ARM Hackathon (Hugging Face), and currently Grupo Alltech, leading AI and Automation projects.</p>
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section id="servicos" class="w-content mx-auto flex-col justify-center items-start max-w-max-content py-20 w-full border-t border-gray-800">
+        <h2 class="font-mono font-[600] text-sm uppercase mb-10 text-gray-600 tracking-wider">2. Serviços & Habilidades</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+            <div class="border border-gray-800 rounded-md p-6 bg-gray-800/10 hover:border-red-400/50 transition-colors">
+                <h3 class="font-mono text-xs text-red-400 mb-4 border-b border-gray-800 pb-2 uppercase">AI & Agentic Frameworks</h3>
+                <p class="text-sm font-sans text-gray-300">Agno Framework (multi-agent AI, production-grade), LangChain, Hugging Face Transformers, OpenAI API, LLM prompt engineering, RAG pipelines.</p>
+            </div>
+            <div class="border border-gray-800 rounded-md p-6 bg-gray-800/10 hover:border-red-400/50 transition-colors">
+                <h3 class="font-mono text-xs text-red-400 mb-4 border-b border-gray-800 pb-2 uppercase">Automation & Integration</h3>
+                <p class="text-sm font-sans text-gray-300">Python, n8n, REST API, Webhooks, RPA workflows, Omie ERP integration, Supabase.</p>
+            </div>
+            <div class="border border-gray-800 rounded-md p-6 bg-gray-800/10 hover:border-red-400/50 transition-colors">
+                <h3 class="font-mono text-xs text-red-400 mb-4 border-b border-gray-800 pb-2 uppercase">Data & Engineering</h3>
+                <p class="text-sm font-sans text-gray-300">Pandas, NumPy, SQL, JSON/YAML pipelines. Structural analysis (Python), Aerodynamic simulation, 3D Modelling (CAD).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos Section -->
+    <section id="projetos" class="w-content mx-auto flex-col justify-center items-start max-w-max-content py-20 w-full border-t border-gray-800">
+        <h2 class="font-mono font-[600] text-sm uppercase mb-10 text-gray-600 tracking-wider">3. Galeria de Projetos</h2>
+        <div class="flex flex-col gap-10 w-full">
+            
+            <!-- Project Item -->
+            <article class="flex flex-col md:flex-row gap-8 pb-10 border-b border-gray-800/50">
+                <div class="md:w-1/3">
+                    <span class="font-mono text-xs text-red-500 shrink-0 uppercase tracking-widest">IA & Indústria</span>
+                    <h3 class="text-4xl font-sans leading-none font-[600] mt-2 mb-4">AllConnect - AI for CNC</h3>
+                </div>
+                <div class="md:w-2/3">
+                    <p class="text-base font-sans text-gray-300 mb-4">Flagship product at Grupo Alltech. Connects a generative AI model to industrial CNC machines to interpret sensor and operational data in natural language. Current focus: predictive maintenance module using time-series data from the AllConnect platform.</p>
+                </div>
+            </article>
+
+            <!-- Project Item -->
+            <article class="flex flex-col md:flex-row gap-8 pb-10 border-b border-gray-800/50">
+                <div class="md:w-1/3">
+                    <span class="font-mono text-xs text-red-500 shrink-0 uppercase tracking-widest">Automação & Vendas</span>
+                    <h3 class="text-4xl font-sans leading-none font-[600] mt-2 mb-4">AI SDR Agent</h3>
+                </div>
+                <div class="md:w-2/3">
+                    <p class="text-base font-sans text-gray-300 mb-4">Autonomous sales agent deployed in production at Alltech. Uses large language models to conduct first-contact outreach, qualify prospects, and route high-intent leads to the human sales team. Built with Python, n8n, and REST API integrations.</p>
+                </div>
+            </article>
+
+            <!-- Project Item -->
+            <article class="flex flex-col md:flex-row gap-8 pb-10 border-b border-gray-800/50">
+                <div class="md:w-1/3">
+                    <span class="font-mono text-xs text-red-500 shrink-0 uppercase tracking-widest">Robótica & Comunidade</span>
+                    <h3 class="text-4xl font-sans leading-none font-[600] mt-2 mb-4">Le Robot ARM Hackathon</h3>
+                </div>
+                <div class="md:w-2/3">
+                    <p class="text-base font-sans text-gray-300 mb-4">Organised the Brazil edition of the global LeRobot hackathon (Hugging Face / Fab Lab network). 40 participants, open-source robotic arm assembly and on-device AI model training. One of the first editions held outside the US and Europe.</p>
+                </div>
+            </article>
+
+            <!-- Project Item -->
+            <article class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/3">
+                    <span class="font-mono text-xs text-red-500 shrink-0 uppercase tracking-widest">Engenharia Aeroespacial</span>
+                    <h3 class="text-4xl font-sans leading-none font-[600] mt-2 mb-4">Kosmos Rocketry</h3>
+                </div>
+                <div class="md:w-2/3">
+                    <p class="text-base font-sans text-gray-300 mb-4">Automation of structural stability and aerodynamic calculations for a 3 km-apogee competition rocket at UFSC. Stack: Python, mathematical modelling, computational physics.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Eventos & Prêmios Section -->
+    <section id="eventos-premios" class="w-content mx-auto flex-col justify-center items-start max-w-max-content py-20 w-full border-t border-gray-800">
+        <h2 class="font-mono font-[600] text-sm uppercase mb-10 text-gray-600 tracking-wider">4. Eventos e Prêmios</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+            <div class="border border-gray-800 rounded-md p-6 bg-gray-800/10">
+                <h3 class="text-lg font-sans font-medium mb-2 text-white">Renault Transformation Day 2024</h3>
+                <p class="font-mono text-xs text-red-400 mb-4">1st Place — IS/IT & Digital category</p>
+                <p class="text-sm font-sans text-gray-300">National corporate innovation challenge promoted by Renault Group Brazil, evaluating AI and digital transformation solutions. Recognised for the AI lead-qualification system.</p>
+            </div>
+            <div class="border border-gray-800 rounded-md p-6 bg-gray-800/10">
+                <h3 class="text-lg font-sans font-medium mb-2 text-white">Global Shapers — WEF</h3>
+                <p class="font-mono text-xs text-red-400 mb-4">Curator/Member</p>
+                <p class="text-sm font-sans text-gray-300">Selected as Curator/Member of the Joinville Hub, part of the World Economic Forum's Global Shapers Community — a network of young leaders from 160+ countries.</p>
+            </div>
+        </div>
+        <div class="mt-8">
+             <div class="p-4 border border-gray-800 rounded-md overflow-hidden bg-black/20 font-mono text-sm">
+                 <span class="py-1 motion-safe:data-[marquee=true]:data-[unscrambled=true]:[&>span]:animate-marquee overflow-hidden block text-left" data-marquee="true" data-unscrambled="true">
+                    <span class="inline-flex gap-4 w-max text-gray-400">
+                      <span>AI Summit Brazil (Staff 2x)</span><span>•</span>
+                      <span>Startup Weekend (4x)</span><span>•</span>
+                      <span>Space Br (3x)</span><span>•</span>
+                      <span>Startup Summit (2x)</span><span>•</span>
+                      <span>Codecon</span><span>•</span>
+                      <span>Latin American Space Challenge (2x)</span><span>•</span>
+                      <span>Expoinovação (2x)</span><span>•</span>
+                    </span>
+                  </span>
+              </div>
+        </div>
+    </section>
+
+    <!-- Formação Acadêmica Section -->
+    <section id="formacao" class="w-content mx-auto flex-col justify-center items-start max-w-max-content py-20 w-full border-t border-gray-800">
+        <h2 class="font-mono font-[600] text-sm uppercase mb-10 text-gray-600 tracking-wider">5. Formação Acadêmica</h2>
+        <div class="flex flex-col gap-6 w-full">
+            <div class="flex justify-between items-baseline gap-4 border-b border-gray-800 pb-4">
+                <div>
+                    <p class="text-lg font-sans font-medium text-white">UFSC — Joinville</p>
+                    <p class="text-base font-sans text-gray-400 mt-1">B.Sc. in Aerospace Engineering | Expected: Dec 2028</p>
+                </div>
+                <span class="font-mono text-xs text-red-400 shrink-0">Academic</span>
+            </div>
+            <div class="flex justify-between items-baseline gap-4 border-b border-gray-800 pb-4">
+                <div>
+                    <p class="text-lg font-sans font-medium text-white">Asimov Academy</p>
+                    <p class="text-base font-sans text-gray-400 mt-1">Python for Data Science & AI | 2024 – Present</p>
+                </div>
+                <span class="font-mono text-xs text-red-400 shrink-0">Courses</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="w-content mx-auto flex-col justify-center items-start max-w-max-content py-20 w-full border-t border-gray-800">
+        <h2 class="font-mono font-[600] text-sm uppercase mb-10 text-gray-600 tracking-wider">6. Contato</h2>
+        <div class="flex flex-col gap-8 w-full max-w-[80%] mx-auto text-center md:text-left">
+            <p class="text-4xl font-sans leading-none font-[600]">Let's connect.</p>
+            <p class="text-base font-sans text-gray-300">Open to relocation • Available for interviews at any time.</p>
+            
+            <div class="flex flex-wrap gap-6 mt-6 justify-center md:justify-start">
+                <a class="text-red-400 [:is(:hover,:focus-visible)]:bg-red-400 [:is(:hover,:focus-visible)]:text-white px-2 py-1 rounded-sm transition-colors border border-red-400/30" href="mailto:eng.arturgemaque@gmail.com">eng.arturgemaque@gmail.com</a>
+                <a class="text-red-400 [:is(:hover,:focus-visible)]:bg-red-400 [:is(:hover,:focus-visible)]:text-white px-2 py-1 rounded-sm transition-colors border border-red-400/30" href="https://github.com/ArturGRS" target="_blank">GitHub</a>
+                <a class="text-red-400 [:is(:hover,:focus-visible)]:bg-red-400 [:is(:hover,:focus-visible)]:text-white px-2 py-1 rounded-sm transition-colors border border-red-400/30" href="#" target="_blank">LinkedIn</a>
+                <a class="text-red-400 [:is(:hover,:focus-visible)]:bg-red-400 [:is(:hover,:focus-visible)]:text-white px-2 py-1 rounded-sm transition-colors border border-red-400/30" href="#">+55 (47) 99913-3946</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chat Widget Placeholder -->
+    <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4 pointer-events-none">
+        
+        <!-- Chat Window (Hidden by default, can be toggled via JS later) -->
+        <div class="w-80 h-96 bg-gray-900/90 backdrop-blur-md border border-gray-800 rounded-lg shadow-2xl flex flex-col pointer-events-auto transition-transform origin-bottom-right scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100" id="ai-window">
+            <div class="p-4 border-b border-gray-800 flex justify-between items-center bg-black/50 rounded-t-lg">
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                    <h3 class="font-mono text-xs font-bold uppercase text-white">Artur's AI Assistant</h3>
+                </div>
+            </div>
+            <div class="flex-1 p-4 overflow-y-auto flex flex-col gap-3">
+                <div class="bg-gray-800/50 p-3 rounded-md rounded-tl-none w-[85%] self-start">
+                    <p class="text-sm font-sans text-gray-300">Hello! I am an AI trained on Artur's experiences and projects. How can I help you today?</p>
+                </div>
+            </div>
+            <div class="p-3 border-t border-gray-800 bg-black/50 rounded-b-lg">
+                <div class="flex items-center bg-gray-800/50 rounded-md border border-gray-700 overflow-hidden">
+                    <input type="text" placeholder="Ask a question..." class="bg-transparent border-none outline-none text-sm text-white px-3 py-2 w-full font-sans" disabled>
+                    <button class="text-red-400 p-2 hover:bg-red-400/20 transition-colors" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Action Button -->
+        <button class="w-14 h-14 rounded-full bg-red-500 text-white shadow-lg flex justify-center items-center pointer-events-auto hover:bg-red-400 transition-all hover:scale-110 group relative" onclick="document.getElementById('ai-window').classList.toggle('scale-0'); document.getElementById('ai-window').classList.toggle('opacity-0');">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </button>
+
+    </div>
+
+</div>
+<script data-offline-fix="1">(function(){
+var IS_CSR = false;
+var resolveLocal = window.__resolveLocal || function(){return null;};
+var rewriteSrcset = window.__rewriteSrcset || function(s){return s;};
+function fixImg(el){
+  if (!el || el.tagName !== 'IMG') return;
+  var src = el.getAttribute('src');
+  var loc = resolveLocal(src);
+  if (loc && src !== loc) el.setAttribute('src', loc);
+  var ss = el.getAttribute('srcset');
+  if (ss) {
+    var nss = rewriteSrcset(ss);
+    if (nss !== ss) el.setAttribute('srcset', nss);
+  }
+}
+function fixAll(){ document.querySelectorAll('img').forEach(fixImg); }
+function hasSlideOffset(t){
+  // True if a transform indicates a 'parked off-screen' starting
+  // state: translation in px (>= 30) or % (>= 5), or a matrix
+  // with non-zero translation. Returns false for crossfade-only
+  // companions like scale(0.9) or pure centering translateX(-50%).
+  if (!t || t === 'none') return false;
+  // matrix(a,b,c,d,tx,ty) — parse tx/ty; matrix3d & friends → assume slide.
+  var matMatch = t.match(/matrix\(([^)]+)\)/);
+  if (matMatch) {
+    var parts = matMatch[1].split(',').map(function(x){return parseFloat(x.trim());});
+    if (parts.length === 6) {
+      if (Math.abs(parts[4]) >= 30 || Math.abs(parts[5]) >= 30) return true;
+    } else { return true; }
+  }
+  if (/matrix3d/i.test(t)) return true;
+  var px = t.match(/(-?\d+\.?\d*)px/g) || [];
+  for (var i = 0; i < px.length; i++) {
+    if (Math.abs(parseFloat(px[i])) >= 30) return true;
+  }
+  var pct = t.match(/(-?\d+\.?\d*)%/g) || [];
+  for (var j = 0; j < pct.length; j++) {
+    if (Math.abs(parseFloat(pct[j])) >= 5) return true;
+  }
+  return false;
+}
+function isHiddenStart(s){
+  // True if the element's inline style is parked at a 'before'
+  // animation state. opacity:0 alone is ambiguous (could be a
+  // crossfade companion); pair it with a slide transform OR an
+  // explicit visibility:hidden (GSAP/SplitType signature) to be
+  // confident it's a scroll-reveal waiting to fire.
+  if (s.opacity !== '0' && s.visibility !== 'hidden') return false;
+  if (s.visibility === 'hidden') return true;
+  return hasSlideOffset(s.transform) || hasSlideOffset(s.translate);
+}
+function revealEl(el){
+  var s = el.style;
+  s.opacity = '1';
+  if (s.visibility === 'hidden') s.visibility = 'visible';
+  if (s.transform) s.transform = 'none';
+  if (s.translate) s.translate = 'none';
+  if (s.rotate)    s.rotate = 'none';
+  if (s.scale)     s.scale = 'none';
+  if (s.pointerEvents === 'none') s.pointerEvents = '';
+}
+function snapReveal(){
+  // Safety net: any 'before-state' element still hidden gets
+  // forced visible. Used as a deadline pass for non-CSR mode
+  // (after GSAP/etc had a chance to play) and as a final guard.
+  // Skip pinned-chain elements — same reason as findScrollAnchor.
+  var n = 0;
+  document.querySelectorAll('[style]').forEach(function(el){
+    if (!isHiddenStart(el.style)) return;
+    if (isInsideFixed(el)) return;
+    revealEl(el); n++;
+  });
+  if (window.console && n) console.log('[offline-fix] snap-revealed', n);
+}
+function isInsideFixed(el){
+  var p = el;
+  while (p && p !== document.documentElement) {
+    if (getComputedStyle(p).position === 'fixed') return true;
+    p = p.parentElement;
+  }
+  return false;
+}
+function findScrollAnchor(el){
+  // Pinned-narrative sections (one position:fixed ancestor wrapping
+  // many sequenced headings the live JS reveals one-by-one across
+  // scroll progress) can't be orchestrated offline — revealing all
+  // of them at once produces an overlapping mess. Skip them: leave
+  // the parked state intact, matching the live site at scroll=0.
+  // For sticky chains, observe the sticky container itself (fires
+  // when the user has scrolled past its stuck threshold).
+  if (isInsideFixed(el)) return null;
+  var p = el;
+  while (p && p !== document.documentElement) {
+    if (getComputedStyle(p).position === 'sticky') return p;
+    p = p.parentElement;
+  }
+  return el;
+}
+function progressiveReveal(){
+  // CSR mode: scripts stripped → no GSAP/IO is going to fire.
+  // Mimic a scroll-driven reveal: each parked element gets a
+  // CSS transition + IntersectionObserver. As it enters viewport
+  // we transition to the 'after' state, with a small stagger by
+  // document order so SplitType chars still feel letter-by-letter.
+  var targets = [];
+  document.querySelectorAll('[style]').forEach(function(el){
+    if (isHiddenStart(el.style)) targets.push(el);
+  });
+  if (!targets.length) return;
+  var EASE = 'cubic-bezier(.16,1,.3,1)';
+  targets.forEach(function(el){
+    el.style.transition =
+      'opacity .6s ' + EASE + ', transform .6s ' + EASE + ', ' +
+      'translate .6s ' + EASE + ', scale .6s ' + EASE + ', ' +
+      'visibility 0s linear';
+  });
+  if (typeof IntersectionObserver === 'undefined') {
+    targets.forEach(revealEl);
+    return;
+  }
+  // Group targets by their scroll anchor. Anchors in sticky
+  // sections share one observation point — when that anchor
+  // intersects, we reveal all its parked descendants.
+  // Targets with null anchor (inside position:fixed) are skipped.
+  var groups = new Map();
+  targets.forEach(function(el){
+    var anchor = findScrollAnchor(el);
+    if (!anchor) return;
+    if (!groups.has(anchor)) groups.set(anchor, []);
+    groups.get(anchor).push(el);
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      var children = groups.get(entry.target) || [entry.target];
+      children.sort(function(a, b){
+        var pos = a.compareDocumentPosition(b);
+        return (pos & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
+      });
+      children.forEach(function(child, i){
+        var delay = Math.min(i * 18, 700);
+        setTimeout(function(){ revealEl(child); }, delay);
+      });
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -8% 0px' });
+  groups.forEach(function(_, anchor){ io.observe(anchor); });
+  // Deadline guard: anything that never intersects still gets revealed.
+  setTimeout(snapReveal, 8000);
+}
+function initUnicornStudio(){
+  // Captured page already has the loaded UMD script + the inline
+  // loader that says `if(!window.UnicornStudio)…`. The loader bails
+  // because UnicornStudio is already defined, so init() never runs.
+  if (window.UnicornStudio && typeof window.UnicornStudio.init === 'function'
+      && !window.UnicornStudio.isInitialized) {
+    try { window.UnicornStudio.init(); window.UnicornStudio.isInitialized = true; }
+    catch(e){ if(window.console) console.warn('[offline-fix] UnicornStudio init failed:', e); }
+  }
+}
+// Initial img sweep + observer for hydration-time updates
+fixAll();
+var obs = new MutationObserver(function(muts){
+  for (var i = 0; i < muts.length; i++) {
+    var m = muts[i];
+    if (m.type === 'attributes' && m.target.tagName === 'IMG') fixImg(m.target);
+    for (var j = 0; j < m.addedNodes.length; j++) {
+      var n = m.addedNodes[j];
+      if (n && n.nodeType === 1) {
+        if (n.tagName === 'IMG') fixImg(n);
+        if (n.querySelectorAll) n.querySelectorAll('img').forEach(fixImg);
+      }
+    }
+  }
+});
+obs.observe(document, {childList:true, subtree:true,
+  attributes:true, attributeFilter:['src','srcset']});
+setTimeout(fixAll, 1000);
+setTimeout(fixAll, 3000);
+var go = function(){
+  // CSR: scripts stripped, so 'before-state' elements stay parked
+  // forever unless we do something. Use IntersectionObserver to
+  // reveal them progressively as the user scrolls — preserves the
+  // scroll-triggered animation feel for SplitType chars, etc.
+  // Non-CSR: GSAP/Framer may still play; let them, then catch any
+  // leftovers with a snap pass at 5 s.
+  if (IS_CSR) progressiveReveal();
+  else setTimeout(snapReveal, 5000);
+  initUnicornStudio();
+  setTimeout(initUnicornStudio, 500);
+  setTimeout(initUnicornStudio, 2000);
+};
+if (document.readyState === 'complete') go();
+else window.addEventListener('load', go);
+})();</script></body></html>

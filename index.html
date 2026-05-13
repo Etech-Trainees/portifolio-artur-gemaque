@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artur Gemaque | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=VT323&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar hidden-onload">
+        <div class="nav-content">
+            <a href="#hero" class="logo">AG.</a>
+            <ul class="nav-links">
+                <li><a href="#sobre">Sobre Mim</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#trajetoria">Trajetória</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title" id="hero-name">Loading...</h1>
+                <h2 class="hero-subtitle pixel-font" id="hero-roles">Loading...</h2>
+                <div class="hero-intro">
+                    <p id="hero-intro-text">Loading...</p>
+                </div>
+            </div>
+            
+            <!-- AI Widget Placeholder -->
+            <div class="ai-widget-placeholder">
+                <button class="ai-button" id="ai-toggle">
+                    <span class="pixel-font">Ask AI</span>
+                    <div class="ai-pulse"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- SOBRE MIM -->
+        <section id="sobre" class="content-section fade-in">
+            <div class="section-container">
+                <h2 class="section-title">Sobre Mim</h2>
+                <div class="about-grid">
+                    <div class="about-text" id="about-content">
+                        <!-- Content loaded from JS -->
+                    </div>
+                    <div class="skills-container" id="skills-container">
+                        <!-- Skills loaded from JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+        <section id="servicos" class="content-section fade-in">
+            <div class="section-container">
+                <h2 class="section-title">Serviços</h2>
+                <div class="services-grid" id="services-grid">
+                    <!-- Services loaded from JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section id="projetos" class="content-section fade-in">
+            <div class="section-container">
+                <h2 class="section-title">Galeria de Projetos</h2>
+                
+                <div class="project-filters" id="project-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="Projetos de ML">ML</button>
+                    <button class="filter-btn" data-filter="Projetos Fisicos">Physical</button>
+                    <button class="filter-btn" data-filter="Sites">Sites</button>
+                    <button class="filter-btn" data-filter="Automações">Automation</button>
+                </div>
+
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Projects loaded from JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TRAJETÓRIA (Experiência, Prêmios, Formação) -->
+        <section id="trajetoria" class="content-section fade-in">
+            <div class="section-container">
+                <div class="trajectory-grid">
+                    <!-- Experience -->
+                    <div class="trajectory-column">
+                        <h2 class="section-title">Experiência</h2>
+                        <div class="timeline" id="experience-timeline">
+                            <!-- Experience loaded from JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="trajectory-column">
+                        <!-- Education -->
+                        <h2 class="section-title">Formação Acadêmica</h2>
+                        <div class="timeline" id="education-timeline">
+                            <!-- Education loaded from JS -->
+                        </div>
+
+                        <!-- Awards -->
+                        <h2 class="section-title mt-xl">Prêmios & Eventos</h2>
+                        <div class="awards-list" id="awards-list">
+                            <!-- Awards loaded from JS -->
+                        </div>
+                        <div class="events-list mt-md" id="events-list">
+                            <!-- Events loaded from JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato" class="content-section fade-in">
+            <div class="section-container">
+                <h2 class="section-title">Contato</h2>
+                <div class="contact-card">
+                    <p class="contact-text">Open to relocation · Available for interviews at any time.</p>
+                    <div class="contact-links" id="contact-links">
+                        <!-- Links loaded from JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="pixel-font">© <span id="current-year"></span> Artur Gemaque. All rights reserved.</p>
+    </footer>
+
+    <!-- AI Chat Modal (Hidden by default) -->
+    <div class="ai-modal" id="ai-modal">
+        <div class="ai-modal-content">
+            <div class="ai-header">
+                <h3 class="pixel-font">AG // AI Assistant</h3>
+                <button class="close-btn" id="ai-close">✕</button>
+            </div>
+            <div class="ai-chat-area">
+                <div class="ai-message">Hello! I am an AI trained on Artur's portfolio. You can ask me about his experience, projects, or skills.</div>
+            </div>
+            <div class="ai-input-area">
+                <input type="text" placeholder="Ask something..." class="ai-input">
+                <button class="ai-send pixel-font">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
