@@ -27,7 +27,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 20px; /* Increased base font size */
+  font-size: 14px; /* Small base font size to mimic IDE code */
 }
 
 body {
@@ -37,8 +37,8 @@ body {
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 40px 40px; /* Size of the grid squares */
   color: var(--text-primary);
-  font-family: var(--font-serif); /* Changed to serif to match the article style */
-  line-height: 1.8; /* Increased line height */
+  font-family: var(--font-sans); /* Changed to sans-serif for a cleaner, minimalist look */
+  line-height: 1.6; /* Tighter line height */
   overflow-x: hidden;
 }
 
@@ -57,7 +57,7 @@ h1, h2, h3, h4 {
 }
 
 .section-title {
-  font-size: 3rem;
+  font-size: 2rem; /* Reduced from 3rem */
   margin-bottom: var(--spacing-lg);
   position: relative;
   display: inline-block;
@@ -151,7 +151,7 @@ h1, h2, h3, h4 {
 }
 
 .hero-title {
-  font-size: clamp(3rem, 8vw, 6rem);
+  font-size: clamp(2rem, 5vw, 4rem); /* Reduced maximum size */
   letter-spacing: -1px;
 }
 
@@ -163,9 +163,9 @@ h1, h2, h3, h4 {
 .hero-intro {
   margin-top: var(--spacing-md);
   color: var(--text-primary);
-  font-size: 1.2rem; /* Larger font */
+  font-size: 1.1rem; /* Smaller font */
   max-width: 100%;
-  line-height: 2;
+  line-height: 1.6; /* Tighter line height */
   text-align: left;
 }
 
