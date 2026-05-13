@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     const data = window.portfolioData;
-    
+
     // --- Render Hero ---
     document.getElementById('hero-name').textContent = data.personal.name;
     document.getElementById('hero-roles').textContent = data.personal.roles.join(' | ');
     document.getElementById('hero-intro-text').textContent = data.personal.intro;
-    
+
     // --- Render About ---
     document.getElementById('about-content').innerHTML = `
         <p>${data.personal.intro}</p>
@@ -17,11 +17,11 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const [category, skills] of Object.entries(data.skills)) {
         const catDiv = document.createElement('div');
         catDiv.className = 'skill-category';
-        
+
         const title = document.createElement('h4');
         title.textContent = category.toUpperCase();
         catDiv.appendChild(title);
-        
+
         const list = document.createElement('div');
         list.className = 'skill-list';
         skills.forEach(skill => {
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
             span.textContent = skill;
             list.appendChild(span);
         });
-        
+
         catDiv.appendChild(list);
         skillsContainer.appendChild(catDiv);
     }
@@ -49,14 +49,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Render Projects ---
     const projectsGrid = document.getElementById('projects-grid');
-    
+
     function renderProjects(filter = 'all') {
         projectsGrid.innerHTML = '';
         data.projects.forEach(project => {
             if (filter === 'all' || project.category === filter) {
                 const card = document.createElement('div');
                 card.className = 'project-card';
+                
+                let doodlesHtml = '';
+                if (project.doodles && project.doodles.length > 0) {
+                    project.doodles.forEach(d => {
+                        doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
+                    });
+                }
+
                 card.innerHTML = `
+                    ${doodlesHtml}
                     <span class="project-category">${project.category}</span>
                     <h3 class="project-title">${project.title}</h3>
                     <p class="project-desc">${project.description}</p>
@@ -65,9 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    
+
     renderProjects(); // Initial render
-    
+
     // Project Filtering
     const filterBtns = document.querySelectorAll('.filter-btn');
     filterBtns.forEach(btn => {
@@ -179,5 +188,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     aiClose.addEventListener('click', () => {
         aiModal.classList.remove('active');
+    });
+
+    // Theme Toggle Logic
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // Check saved theme or system preference
+    const savedTheme = localStorage.getItem('theme');
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+
+    if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+        body.classList.add('light-mode');
+        themeToggle.innerHTML = 'Dark';
+    } else {
+        themeToggle.innerHTML = 'Light';
+    }
+
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('light-mode');
+        if (body.classList.contains('light-mode')) {
+            localStorage.setItem('theme', 'light');
+            themeToggle.innerHTML = 'Dark';
+        } else {
+            localStorage.setItem('theme', 'dark');
+            themeToggle.innerHTML = 'Light';
+        }
     });
 });
