@@ -150,11 +150,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Navbar show/hide on scroll
     const navbar = document.querySelector('.navbar');
+    const verticalNav = document.querySelector('.vertical-nav');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 100) {
             navbar.classList.remove('hidden-onload');
+            verticalNav.classList.remove('hidden-onload');
         } else {
             navbar.classList.add('hidden-onload');
+            verticalNav.classList.add('hidden-onload');
         }
     });
 
