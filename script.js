@@ -1,41 +1,93 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const data = window.portfolioData;
+    function parseMarkdown(text) {
+        if (!text) return '';
+        let html = text;
+        // Bold
+        html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        // Italic
+        html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+        // Links
+        html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" style="color: var(--accent-red); text-decoration: underline;">$1</a>');
+        // Paragraphs / Newlines
+        html = html.replace(/\n\n/g, '</p><p class="mt-sm">');
+        html = '<p>' + html + '</p>';
+        return html;
+    }
+
+    window.currentLang = 'pt';
+    let currentFilter = 'all';
+    let data = window.portfolioData[window.currentLang];
+
+    function renderContent() {
+        data = window.portfolioData[window.currentLang];
+        const ui = window.uiTranslations[window.currentLang];
+
+        // Update static UI translations
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (ui[key]) el.textContent = ui[key];
+        });
 
     // --- Render Hero ---
-    document.getElementById('hero-name').textContent = data.personal.name;
-    document.getElementById('hero-roles').textContent = data.personal.roles.join(' | ');
-    document.getElementById('hero-intro-text').textContent = data.personal.intro;
+    const heroName = document.getElementById('hero-name');
+    if (heroName) heroName.textContent = data.personal.name;
+    const heroRoles = document.getElementById('hero-roles');
+    if (heroRoles) heroRoles.textContent = data.personal.roles.join(' | ');
+    const heroIntro = document.getElementById('hero-intro-text');
+    if (heroIntro) heroIntro.textContent = data.personal.intro;
 
     // --- Render About ---
-    document.getElementById('about-content').innerHTML = `
-        <p>${data.personal.intro}</p>
-        <p class="mt-sm">I didn’t deliberately plan this path, but I realized that each step organically led me to be part of the innovation, technology, and digital sector. Today, I am fluent in English and seeking job opportunities abroad.</p>
-    `;
+    const aboutContent = document.getElementById('about-content');
+    if (aboutContent) {
+        aboutContent.innerHTML = `
+            <p>${data.personal.intro}</p>
+            <p class="mt-sm">${ui.heroDesc}</p>
+        `;
+    }
 
 
     // --- Render Projects ---
     const projectsGrid = document.getElementById('projects-grid');
 
     function renderProjects(filter = 'all') {
+        if (!projectsGrid) return;
         projectsGrid.innerHTML = '';
         data.projects.forEach(project => {
             if (filter === 'all' || project.category === filter) {
-                const card = document.createElement('div');
+                const card = document.createElement('a'); // Using anchor for semantic clickability
                 card.className = 'project-card';
+                card.href = "#"; // Prevent default jump
                 
-                let doodlesHtml = '';
-                if (project.doodles && project.doodles.length > 0) {
-                    project.doodles.forEach(d => {
-                        doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
-                    });
+                let tagsHtml = '';
+                if (project.tags) {
+                    tagsHtml = `<div class="project-tags">` + 
+                        project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('') +
+                        `</div>`;
                 }
 
+                const preview = project.description && project.description.length > 110
+                    ? project.description.slice(0, 110).trimEnd() + '…'
+                    : (project.description || '');
+
                 card.innerHTML = `
-                    ${doodlesHtml}
-                    <span class="project-category">${project.category}</span>
-                    <h3 class="project-title">${project.title}</h3>
-                    <p class="project-desc">${project.description}</p>
+                    <div class="project-thumbnail">
+                        <img src="${project.thumbnail || 'assets/placeholder.png'}" alt="${project.title}">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">${project.title} <span class="project-arrow">↗</span></h3>
+                        <p class="project-desc">${preview}</p>
+                    </div>
+                    <div class="project-footer">
+                        ${tagsHtml}
+                    </div>
                 `;
+                
+                // Attach Modal Event
+                card.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openProjectModal(project);
+                });
+
                 projectsGrid.appendChild(card);
             }
         });
@@ -43,50 +95,126 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderProjects(); // Initial render
 
+    // --- Project Modal Logic ---
+    const projectModal = document.getElementById('project-modal');
+    const pmClose = document.getElementById('project-close');
+    const pmBackdrop = document.getElementById('project-modal-backdrop');
+    
+    function openProjectModal(project) {
+        if (!projectModal) return; // Guard for pages without modal
+        
+        document.getElementById('modal-project-id').textContent = project.id || '';
+        document.getElementById('modal-project-title').textContent = project.title || '';
+
+        const modalImg = document.getElementById('modal-project-image');
+        const modalImgContainer = document.getElementById('modal-image-container');
+        if (modalImg && modalImgContainer) {
+            if (project.thumbnail) {
+                modalImg.src = project.thumbnail;
+                modalImg.alt = project.title;
+                modalImgContainer.style.display = 'block';
+            } else {
+                modalImgContainer.style.display = 'none';
+            }
+        }
+        
+        document.getElementById('modal-project-desc').innerHTML = parseMarkdown(project.description || '');
+        
+        const tagsContainer = document.getElementById('modal-project-tags');
+        tagsContainer.innerHTML = '';
+        if (project.tags) {
+            project.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'project-tag';
+                span.textContent = tag;
+                tagsContainer.appendChild(span);
+            });
+        }
+        
+        projectModal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+    
+    function closeProjectModal() {
+        if (!projectModal) return;
+        projectModal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    
+    if (pmClose && pmBackdrop) {
+        pmClose.addEventListener('click', closeProjectModal);
+        pmBackdrop.addEventListener('click', closeProjectModal);
+    }
+
     // Project Filtering
     const filterBtns = document.querySelectorAll('.filter-btn');
     filterBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             filterBtns.forEach(b => b.classList.remove('active'));
             e.target.classList.add('active');
-            renderProjects(e.target.dataset.filter);
+            currentFilter = e.target.dataset.filter;
+            renderProjects(currentFilter);
         });
     });
 
     // --- Render Experience ---
     const expTimeline = document.getElementById('experience-timeline');
-    data.experience.forEach(exp => {
-        const item = document.createElement('div');
-        item.className = 'timeline-item';
-        
-        let doodlesHtml = '';
-        if (exp.doodles && exp.doodles.length > 0) {
-            exp.doodles.forEach(d => {
-                doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
-            });
-        }
+    if (expTimeline) {
+        expTimeline.innerHTML = '';
+        data.experience.forEach(exp => {
+            const item = document.createElement('div');
+            item.className = 'timeline-item';
+            
+            let doodlesHtml = '';
+            if (exp.doodles && exp.doodles.length > 0) {
+                exp.doodles.forEach(d => {
+                    doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
+                });
+            }
 
-        item.innerHTML = `
-            ${doodlesHtml}
-            <div class="timeline-date">${exp.period}</div>
-            <h3 class="timeline-title">${exp.role}</h3>
-            <div class="timeline-subtitle">${exp.company}</div>
-            <p class="timeline-desc">${exp.description}</p>
-        `;
-        expTimeline.appendChild(item);
-    });
+            item.innerHTML = `
+                ${doodlesHtml}
+                <div class="timeline-date">${exp.period}</div>
+                <h3 class="timeline-title">${exp.role}</h3>
+                <div class="timeline-subtitle">${exp.company}</div>
+                <p class="timeline-desc">${exp.description}</p>
+            `;
+            expTimeline.appendChild(item);
+        });
+    }
+
 
     // --- Render Education ---
     const eduTimeline = document.getElementById('education-timeline');
-    data.education.forEach(edu => {
-        const item = document.createElement('div');
-        item.className = 'timeline-item';
-        
-        let doodlesHtml = '';
+    if (eduTimeline) {
+        eduTimeline.innerHTML = '';
+        data.education.forEach(edu => {
+            const item = document.createElement('div');
+            item.className = 'timeline-item';
+            
+            let doodlesHtml = '';
         if (edu.doodles && edu.doodles.length > 0) {
             edu.doodles.forEach(d => {
                 doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
             });
+        }
+        
+        let highlightsHtml = '';
+        if (edu.highlights && edu.highlights.length > 0) {
+            highlightsHtml = `<div class="timeline-highlights">`;
+            edu.highlights.forEach(h => {
+                const dateHtml = h.date ? `<span class="highlight-date">${h.date}</span>` : '';
+                highlightsHtml += `
+                    <div class="timeline-highlight-item">
+                        <div class="highlight-header">
+                            <span class="highlight-title">${h.title}</span>
+                            ${dateHtml}
+                        </div>
+                        <p class="highlight-desc">${h.description}</p>
+                    </div>
+                `;
+            });
+            highlightsHtml += `</div>`;
         }
 
         item.innerHTML = `
@@ -95,64 +223,58 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3 class="timeline-title">${edu.degree}</h3>
             <div class="timeline-subtitle">${edu.institution}</div>
             <p class="timeline-desc">${edu.description}</p>
+            ${highlightsHtml}
         `;
         eduTimeline.appendChild(item);
-    });
+        });
+    }
 
-    // --- Render University Highlights & Events ---
-    const uniList = document.getElementById('university-list');
-    data.university.forEach(itemData => {
-        const item = document.createElement('div');
-        item.className = 'award-item'; // Reusing the same CSS class for styling
-        
-        let doodlesHtml = '';
-        if (itemData.doodles && itemData.doodles.length > 0) {
-            itemData.doodles.forEach(d => {
-                doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
-            });
-        }
-
-        item.innerHTML = `
-            ${doodlesHtml}
-            <h4 class="award-title">${itemData.title}</h4>
-            <p class="award-desc">${itemData.description}</p>
-        `;
-        uniList.appendChild(item);
-    });
+    // --- Render Events ---
 
     const eventsList = document.getElementById('events-list');
-    data.events.forEach(eventData => {
-        const isObject = typeof eventData === 'object' && eventData !== null;
-        const eventText = isObject ? eventData.text : eventData;
-        
-        const item = document.createElement('div');
-        item.className = 'event-item';
-        
-        let doodlesHtml = '';
-        if (isObject && eventData.doodles && eventData.doodles.length > 0) {
-            eventData.doodles.forEach(d => {
-                doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
-            });
-        }
+    if (eventsList) {
+        eventsList.innerHTML = '';
+        data.events.forEach(eventData => {
+            const item = document.createElement('div');
+            item.className = 'event-item';
+            
+            // Check if it's a string or object with doodles
+            const isObject = typeof eventData === 'object';
+            const eventText = isObject ? eventData.text : eventData;
+            
+            let doodlesHtml = '';
+            if (isObject && eventData.doodles && eventData.doodles.length > 0) {
+                eventData.doodles.forEach(d => {
+                    doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
+                });
+            }
 
-        item.innerHTML = `
-            ${doodlesHtml}
-            <span>${eventText}</span>
-        `;
-        eventsList.appendChild(item);
-    });
+            item.innerHTML = `
+                ${doodlesHtml}
+                <span>${eventText}</span>
+            `;
+            eventsList.appendChild(item);
+        });
+    }
 
     // --- Render Contact ---
     const contactLinks = document.getElementById('contact-links');
-    contactLinks.innerHTML = `
-        <a href="mailto:${data.personal.email}" class="contact-link">Email</a>
-        <a href="${data.personal.links.linkedin}" target="_blank" class="contact-link">LinkedIn</a>
-        <a href="${data.personal.links.github}" target="_blank" class="contact-link">GitHub</a>
-    `;
+    if (contactLinks) {
+        contactLinks.innerHTML = `
+            <a href="mailto:${data.personal.email}" class="contact-link">Email</a>
+            <a href="${data.personal.links.linkedin}" target="_blank" class="contact-link">LinkedIn</a>
+            <a href="${data.personal.links.github}" target="_blank" class="contact-link">GitHub</a>
+        `;
+    }
 
     // Footer Year
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+    const yearSpan = document.getElementById('current-year');
+    if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
+    }
+    
+    renderContent(); // Initial full render
+    
     // --- Interactions ---
 
     // Navbar show/hide on scroll
@@ -160,11 +282,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const verticalNav = document.querySelector('.vertical-nav');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 100) {
-            navbar.classList.remove('hidden-onload');
-            verticalNav.classList.remove('hidden-onload');
+            if (navbar) navbar.classList.remove('hidden-onload');
+            if (verticalNav) verticalNav.classList.remove('hidden-onload');
         } else {
-            navbar.classList.add('hidden-onload');
-            verticalNav.classList.add('hidden-onload');
+            // Only add hidden-onload if the element has it by default (we didn't add it to projects.html)
+            if (navbar && document.querySelector('.hero-section')) navbar.classList.add('hidden-onload');
+            if (verticalNav) verticalNav.classList.add('hidden-onload');
         }
     });
 
@@ -215,21 +338,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const aiModal = document.getElementById('ai-modal');
     const aiClose = document.getElementById('ai-close');
 
-    aiToggle.addEventListener('click', () => {
-        aiModal.classList.toggle('active');
-    });
+    if (aiToggle && aiModal) {
+        aiToggle.addEventListener('click', () => {
+            aiModal.classList.toggle('active');
+        });
+    }
 
-    aiClose.addEventListener('click', () => {
-        aiModal.classList.remove('active');
-    });
+    if (aiClose && aiModal) {
+        aiClose.addEventListener('click', () => {
+            aiModal.classList.remove('active');
+        });
+    }
 
-    // Language Selector Logic (UI only for now)
+    // Language Selector Logic (UI and CV link update)
     const langBtns = document.querySelectorAll('.lang-btn');
+    const cvDownloadBtn = document.getElementById('cv-download-btn');
+    
     langBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             langBtns.forEach(b => b.classList.remove('active'));
-            e.target.classList.add('active');
-            // Logic to reload data.js with different language goes here
+            const clickedBtn = e.target;
+            clickedBtn.classList.add('active');
+            
+            const lang = clickedBtn.dataset.lang;
+            if (cvDownloadBtn) {
+                if (lang === 'pt') {
+                    cvDownloadBtn.href = 'assets/cv/portugues_cv.pdf';
+                    cvDownloadBtn.textContent = 'Download CV (PT)';
+                    cvDownloadBtn.download = 'Artur_Gemaque_CV_PT.pdf';
+                } else if (lang === 'en') {
+                    cvDownloadBtn.href = 'assets/cv/english_cv.pdf';
+                    cvDownloadBtn.textContent = 'Download CV (EN)';
+                    cvDownloadBtn.download = 'Artur_Gemaque_CV_EN.pdf';
+                } else if (lang === 'fr') {
+                    cvDownloadBtn.href = 'assets/cv/french_cv.pdf';
+                    cvDownloadBtn.textContent = 'Download CV (FR)';
+                    cvDownloadBtn.download = 'Artur_Gemaque_CV_FR.pdf';
+                }
+            }
+            
+            window.currentLang = lang;
+            renderContent();
+            // Trigger custom event so projects.html can also re-render its table if needed
+            document.dispatchEvent(new Event('languageChanged'));
         });
     });
 

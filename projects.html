@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Projects | Artur Gemaque</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=VT323&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Specific overrides for the archive page */
+        .archive-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-md);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-link {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-family: var(--font-pixel);
+            font-size: 1rem;
+            display: inline-block;
+            margin-bottom: var(--spacing-lg);
+            transition: opacity var(--transition-normal);
+        }
+        .back-link:hover { opacity: 0.7; }
+        
+        .archive-header {
+            font-family: var(--font-sans);
+            font-size: 3rem;
+            margin-bottom: var(--spacing-lg);
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: var(--text-primary);
+        }
+
+        .search-container {
+            margin-bottom: var(--spacing-xl);
+            max-width: 400px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--accent-dark);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 4px;
+            outline: none;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: border-color var(--transition-normal);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-red);
+        }
+        
+        .projects-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+            font-family: var(--font-sans);
+        }
+        .projects-table th {
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--accent-dark);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .projects-table td {
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--accent-dark);
+            vertical-align: middle;
+        }
+        .projects-table tr {
+            transition: background-color var(--transition-normal);
+        }
+        .projects-table tr:hover {
+            background-color: rgba(255,255,255, 0.02);
+        }
+        body.light-mode .projects-table tr:hover {
+            background-color: rgba(0,0,0, 0.02);
+        }
+        
+        .col-year { width: 10%; color: var(--accent-red); font-family: var(--font-pixel); }
+        .col-project { width: 30%; font-weight: 600; color: var(--text-primary); cursor: pointer; transition: color var(--transition-normal); }
+        .col-project:hover { color: var(--accent-red); }
+        .col-madeat { width: 20%; color: var(--text-secondary); }
+        .col-builtwith { width: 30%; }
+        .col-link { width: 10%; text-align: right; }
+        
+        .archive-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .archive-tag {
+            font-size: 0.75rem;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--accent-dark);
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+        body.light-mode .archive-tag {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .archive-external-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color var(--transition-normal);
+        }
+        .archive-external-link:hover {
+            color: var(--text-primary);
+        }
+        
+        @media (max-width: 768px) {
+            .col-madeat, .col-link { display: none; }
+            .col-year { width: 20%; }
+            .col-project { width: 40%; }
+            .col-builtwith { width: 40%; }
+            .projects-table th, .projects-table td { padding: var(--spacing-md) 0; }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo">AG.</a>
+            <div class="nav-actions">
+                <div class="lang-selector pixel-font">
+                    <button class="lang-btn active" data-lang="pt">PT</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="fr">FR</button>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-btn pixel-font">☀️ Light</button>
+            </div>
+        </div>
+    </nav>
+    <div class="archive-container">
+        <a href="index.html" class="back-link" data-i18n="archiveBack">← Artur Gemaque</a>
+        <h1 class="archive-header" data-i18n="archiveTitle">All Projects</h1>
+        
+        <div class="search-container">
+            <input type="text" id="project-search" class="search-input" placeholder="Search projects by name, tech or year...">
+        </div>
+        
+        <table class="projects-table">
+            <thead>
+                <tr>
+                    <th class="col-year" data-i18n="colYear">Year</th>
+                    <th class="col-project" data-i18n="colProject">Project</th>
+                    <th class="col-madeat" data-i18n="colMadeAt">Made at</th>
+                    <th class="col-builtwith" data-i18n="colBuiltWith">Built with</th>
+                    <th class="col-link" data-i18n="colLink">Link</th>
+                </tr>
+            </thead>
+            <tbody id="archive-table-body">
+                <!-- Loaded from JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Project Details Modal (Hidden by default) -->
+    <div class="project-modal" id="project-modal">
+        <div class="project-modal-backdrop" id="project-modal-backdrop"></div>
+        <div class="project-modal-content">
+            <div class="project-modal-header">
+                <div class="project-modal-title-group">
+                    <span class="project-modal-id pixel-font" id="modal-project-id"></span>
+                    <h3 id="modal-project-title">Project Title</h3>
+                </div>
+                <button class="close-btn" id="project-close">✕</button>
+            </div>
+            <div class="project-modal-body">
+                <div class="project-modal-image-container">
+                    <img id="modal-project-image" src="" alt="Project Architecture">
+                </div>
+                <div class="project-modal-tags" id="modal-project-tags"></div>
+                <div class="project-modal-desc" id="modal-project-desc"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Archive Page specific rendering logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const tableBody = document.getElementById('archive-table-body');
+            const searchInput = document.getElementById('project-search');
+            let currentProjects = [];
+            
+            function renderTable(projectsToRender) {
+                tableBody.innerHTML = '';
+                const ui = window.uiTranslations[window.currentLang];
+                searchInput.placeholder = ui.archiveSearch;
+                
+                projectsToRender.forEach(project => {
+                    const tr = document.createElement('tr');
+                    
+                    let tagsHtml = '';
+                    if (project.tags) {
+                        tagsHtml = `<div class="archive-tags">` + 
+                            project.tags.map(tag => `<span class="archive-tag">${tag}</span>`).join('') +
+                            `</div>`;
+                    }
+
+                    let linkHtml = project.link && project.link !== '#' ? `<a href="${project.link}" target="_blank" class="archive-external-link">${ui.linkText}</a>` : '';
+
+                    tr.innerHTML = `
+                        <td class="col-year">${project.year || ''}</td>
+                        <td class="col-project" onclick="openArchiveModal('${project.id}')">${project.title}</td>
+                        <td class="col-madeat">${project.madeAt || ''}</td>
+                        <td class="col-builtwith">${tagsHtml}</td>
+                        <td class="col-link">${linkHtml}</td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+
+            function refreshArchive() {
+                currentProjects = window.portfolioData[window.currentLang].projects;
+                // Re-apply search filter if there is one
+                const query = searchInput.value.toLowerCase();
+                if (query) {
+                    const filtered = currentProjects.filter(p => {
+                        const searchableText = `${p.title} ${p.madeAt} ${p.year} ${(p.tags || []).join(' ')}`.toLowerCase();
+                        return searchableText.includes(query);
+                    });
+                    renderTable(filtered);
+                } else {
+                    renderTable(currentProjects);
+                }
+            }
+
+            // Initial render
+            refreshArchive();
+
+            // Re-render when language changes
+            document.addEventListener('languageChanged', refreshArchive);
+
+            // Search logic
+            searchInput.addEventListener('input', refreshArchive);
+        });
+        
+        // Helper to open modal from table click
+        function openArchiveModal(id) {
+            const p = window.portfolioData[window.currentLang].projects.find(proj => proj.id === id);
+            if (p && typeof openProjectModal === 'function') {
+                openProjectModal(p);
+            }
+        }
+    </script>
+</body>
+</html>

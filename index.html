@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +8,11 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=VT323&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=VT323&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <nav class="navbar hidden-onload">
         <div class="nav-content">
@@ -27,10 +31,10 @@
     <!-- Vertical Sidebar Navigation -->
     <nav class="vertical-nav hidden-onload">
         <ul class="nav-links">
-            <li><a href="#sobre">Sobre Mim</a></li>
-            <li><a href="#projetos">Projetos</a></li>
-            <li><a href="#trajetoria">Trajetória</a></li>
-            <li><a href="#contato">Contato</a></li>
+            <li><a href="#sobre" data-i18n="navAbout">Sobre Mim</a></li>
+            <li><a href="#projetos" data-i18n="navProjects">Projetos</a></li>
+            <li><a href="#trajetoria" data-i18n="navTrajectory">Trajetória</a></li>
+            <li><a href="#contato" data-i18n="navContact">Contato</a></li>
         </ul>
     </nav>
 
@@ -43,9 +47,9 @@
                 <div class="hero-intro">
                     <p id="hero-intro-text">Loading...</p>
                 </div>
-                <a href="assets/CV_Artur_Gemaque.pdf" class="hero-action-btn pixel-font" download>Download CV</a>
+                <a href="assets/cv/portugues_cv.pdf" id="cv-download-btn" class="hero-action-btn pixel-font" download="Artur_Gemaque_CV_PT.pdf">Download CV (PT)</a>
             </div>
-            
+
             <!-- AI Widget Placeholder -->
             <div class="ai-widget-placeholder">
                 <button class="ai-button" id="ai-toggle">
@@ -58,7 +62,7 @@
         <!-- SOBRE MIM -->
         <section id="sobre" class="content-section fade-in">
             <div class="section-container">
-                <h2 class="section-title">Sobre Mim</h2>
+                <h2 class="section-title" data-i18n="titleAbout">Sobre Mim</h2>
                 <div class="about-grid">
                     <div class="about-text" id="about-content">
                         <!-- Content loaded from JS -->
@@ -70,18 +74,14 @@
         <!-- PROJETOS -->
         <section id="projetos" class="content-section fade-in">
             <div class="section-container">
-                <h2 class="section-title">Galeria de Projetos</h2>
-                
-                <div class="project-filters" id="project-filters">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="Projetos de ML">ML</button>
-                    <button class="filter-btn" data-filter="Projetos Fisicos">Physical</button>
-                    <button class="filter-btn" data-filter="Sites">Sites</button>
-                    <button class="filter-btn" data-filter="Automações">Automation</button>
-                </div>
+                <h2 class="section-title" data-i18n="titleProjects">Galeria de Projetos</h2>
 
                 <div class="projects-grid" id="projects-grid">
                     <!-- Projects loaded from JS -->
+                </div>
+
+                <div class="archive-link-container">
+                    <a href="projects.html" class="archive-link pixel-font" data-i18n="viewArchive">View Full Project Archive ↗</a>
                 </div>
             </div>
         </section>
@@ -92,24 +92,20 @@
                 <div class="trajectory-grid">
                     <!-- Experience -->
                     <div class="trajectory-column">
-                        <h2 class="section-title">Experiência</h2>
+                        <h2 class="section-title" data-i18n="titleExperience">Experiência</h2>
                         <div class="timeline" id="experience-timeline">
                             <!-- Experience loaded from JS -->
                         </div>
                     </div>
-                    
+
                     <div class="trajectory-column">
                         <!-- Education -->
-                        <h2 class="section-title">Formação Acadêmica</h2>
+                        <h2 class="section-title" data-i18n="titleEducation">Formação Acadêmica</h2>
                         <div class="timeline" id="education-timeline">
                             <!-- Education loaded from JS -->
                         </div>
 
-                        <!-- University Highlights -->
-                        <h2 class="section-title mt-xl">Durante a Universidade</h2>
-                        <div class="awards-list" id="university-list">
-                            <!-- University loaded from JS -->
-                        </div>
+                        <h2 class="section-title mt-xl" data-i18n="titleEvents">Eventos e Hackathons</h2>
                         <div class="events-list mt-md" id="events-list">
                             <!-- Events loaded from JS -->
                         </div>
@@ -121,9 +117,9 @@
         <!-- CONTATO -->
         <section id="contato" class="content-section fade-in">
             <div class="section-container">
-                <h2 class="section-title">Contato</h2>
+                <h2 class="section-title" data-i18n="titleContact">Contato</h2>
                 <div class="contact-card">
-                    <p class="contact-text">Open to relocation · Available for interviews at any time.</p>
+                    <p class="contact-text" data-i18n="contactMsg">Open to relocation · Available for interviews at any time.</p>
                     <div class="contact-links" id="contact-links">
                         <!-- Links loaded from JS -->
                     </div>
@@ -144,7 +140,8 @@
                 <button class="close-btn" id="ai-close">✕</button>
             </div>
             <div class="ai-chat-area">
-                <div class="ai-message">Hello! I am an AI trained on Artur's portfolio. You can ask me about his experience, projects, or skills.</div>
+                <div class="ai-message">Hello! I am an AI trained on Artur's portfolio. You can ask me about his
+                    experience, projects, or skills.</div>
             </div>
             <div class="ai-input-area">
                 <input type="text" placeholder="Ask something..." class="ai-input">
@@ -153,8 +150,34 @@
         </div>
     </div>
 
+    <!-- Project Details Modal (Hidden by default) -->
+    <div class="project-modal" id="project-modal">
+        <div class="project-modal-backdrop" id="project-modal-backdrop"></div>
+        <div class="project-modal-content">
+            <div class="project-modal-header">
+                <div class="project-modal-title-group">
+                    <span class="project-modal-id pixel-font" id="modal-project-id">P1</span>
+                    <h3 id="modal-project-title">Project Title</h3>
+                </div>
+                <button class="close-btn" id="project-close">✕</button>
+            </div>
+            <div class="project-modal-body">
+                <div class="project-modal-image-container" id="modal-image-container">
+                    <img id="modal-project-image" src="" alt="">
+                </div>
+                <div class="project-modal-tags" id="modal-project-tags">
+                    <!-- Tags populated via JS -->
+                </div>
+                <div class="project-modal-desc" id="modal-project-desc">
+                    <!-- Full description populated via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
-    <script src="data.js"></script>
+    <script src="assets/data.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>
