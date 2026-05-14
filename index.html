@@ -13,7 +13,14 @@
     <nav class="navbar hidden-onload">
         <div class="nav-content">
             <a href="#hero" class="logo">AG.</a>
-            <button id="theme-toggle" class="theme-toggle-btn pixel-font">☀️ Light</button>
+            <div class="nav-actions">
+                <div class="lang-selector pixel-font">
+                    <button class="lang-btn active" data-lang="pt">PT</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="fr">FR</button>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-btn pixel-font">☀️ Light</button>
+            </div>
         </div>
     </nav>
 
@@ -21,7 +28,6 @@
     <nav class="vertical-nav hidden-onload">
         <ul class="nav-links">
             <li><a href="#sobre">Sobre Mim</a></li>
-            <li><a href="#servicos">Serviços</a></li>
             <li><a href="#projetos">Projetos</a></li>
             <li><a href="#trajetoria">Trajetória</a></li>
             <li><a href="#contato">Contato</a></li>
@@ -37,6 +43,7 @@
                 <div class="hero-intro">
                     <p id="hero-intro-text">Loading...</p>
                 </div>
+                <a href="assets/CV_Artur_Gemaque.pdf" class="hero-action-btn pixel-font" download>Download CV</a>
             </div>
             
             <!-- AI Widget Placeholder -->
@@ -56,19 +63,6 @@
                     <div class="about-text" id="about-content">
                         <!-- Content loaded from JS -->
                     </div>
-                    <div class="skills-container" id="skills-container">
-                        <!-- Skills loaded from JS -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SERVIÇOS -->
-        <section id="servicos" class="content-section fade-in">
-            <div class="section-container">
-                <h2 class="section-title">Serviços</h2>
-                <div class="services-grid" id="services-grid">
-                    <!-- Services loaded from JS -->
                 </div>
             </div>
         </section>
@@ -111,10 +105,10 @@
                             <!-- Education loaded from JS -->
                         </div>
 
-                        <!-- Awards -->
-                        <h2 class="section-title mt-xl">Prêmios & Eventos</h2>
-                        <div class="awards-list" id="awards-list">
-                            <!-- Awards loaded from JS -->
+                        <!-- University Highlights -->
+                        <h2 class="section-title mt-xl">Durante a Universidade</h2>
+                        <div class="awards-list" id="university-list">
+                            <!-- University loaded from JS -->
                         </div>
                         <div class="events-list mt-md" id="events-list">
                             <!-- Events loaded from JS -->

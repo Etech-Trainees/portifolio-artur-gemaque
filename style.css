@@ -126,6 +126,38 @@ h1, h2, h3, h4 {
   font-weight: 900;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.lang-selector {
+  display: flex;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition-normal);
+  font-family: inherit;
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+}
+
+.lang-btn.active {
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
 .nav-links {
   list-style: none;
   display: flex;
@@ -182,17 +214,54 @@ h1, h2, h3, h4 {
     flex-wrap: wrap;
     gap: var(--spacing-sm) var(--spacing-md);
   }
+
+  .nav-links a {
+    padding-left: 0;
+  }
+  
+  .nav-links a::before {
+    display: none;
+  }
 }
 
 .nav-links a {
+  position: relative;
   color: var(--text-secondary);
   text-decoration: none;
   font-size: 0.9rem;
-  transition: color var(--transition-normal);
+  padding-left: 12px;
+  transition: all var(--transition-normal);
+}
+
+.nav-links a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 0;
+  background: transparent;
+  transition: height 0.3s ease, background-color 0.3s ease;
 }
 
 .nav-links a:hover {
   color: var(--text-primary);
+}
+
+.nav-links a:hover::before {
+  height: 50%;
+  background: var(--text-secondary);
+}
+
+.nav-links a.active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.nav-links a.active::before {
+  height: 100%;
+  background: var(--text-primary);
 }
 
 .theme-toggle-btn {
@@ -259,6 +328,24 @@ h1, h2, h3, h4 {
   max-width: 100%;
   line-height: 1.6; /* Tighter line height */
   text-align: left;
+}
+
+.hero-action-btn {
+  display: inline-block;
+  margin-top: var(--spacing-md);
+  padding: 10px 24px;
+  border: 1px solid var(--accent-dark);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  transition: all var(--transition-normal);
+}
+
+.hero-action-btn:hover {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-color);
 }
 
 /* AI Widget */
@@ -346,62 +433,6 @@ h1, h2, h3, h4 {
   line-height: 1.8;
 }
 
-.skills-container {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-}
-
-.skill-category h4 {
-  font-family: var(--font-pixel);
-  color: var(--accent-red);
-  font-size: 1.2rem;
-  margin-bottom: var(--spacing-xs);
-  letter-spacing: 1px;
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs);
-}
-
-.skill-tag {
-  background: var(--accent-dark);
-  padding: 4px 12px;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-/* Services Grid */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--spacing-md);
-}
-
-.service-card {
-  padding: var(--spacing-md);
-  border: 1px solid var(--accent-dark);
-  background: var(--service-bg);
-  transition: transform var(--transition-normal), border-color var(--transition-normal);
-}
-
-.service-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--text-secondary);
-}
-
-.service-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: var(--spacing-sm);
-}
-
-.service-card p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-}
 
 /* Projects */
 .project-filters {
@@ -526,6 +557,7 @@ h1, h2, h3, h4 {
 }
 
 .award-item {
+  position: relative;
   padding: var(--spacing-sm);
   background: var(--accent-dark);
   border-radius: 4px;
@@ -542,10 +574,25 @@ h1, h2, h3, h4 {
   font-size: 0.85rem;
 }
 
+.events-container {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--accent-dark);
+  margin-top: var(--spacing-md);
+}
+
 .event-item {
-  font-family: var(--font-pixel);
-  color: var(--text-secondary);
-  font-size: 1.1rem;
+  position: relative;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  padding: var(--spacing-xs) 0;
+  border-top: 1px solid var(--accent-dark);
+  transition: color var(--transition-normal), opacity var(--transition-normal);
+}
+
+.event-item:hover {
+  opacity: 0.7;
 }
 
 /* Contact */

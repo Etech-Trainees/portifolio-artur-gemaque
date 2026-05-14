@@ -2,7 +2,7 @@ const portfolioData = {
   personal: {
     name: "Artur Gemaque",
     fullName: "Artur Gemaque Rezende da Silva",
-    roles: ["AEROSPACE ENGINEERING", "INNOVATION ECOSYSTEMS", "AI & AUTOMATION"],
+    roles: ["AEROSPACE ENGINEERING", "INNOVATION ECOSYSTEMS"],
     email: "eng.arturgemaque@gmail.com",
     phone: "+55 (47) 99913-3946",
     location: "Joinville, SC - Brazil",
@@ -40,6 +40,17 @@ const portfolioData = {
   ],
   projects: [
     {
+      title: "Minimalist Personal Portfolio",
+      category: "Sites",
+      description: "A highly minimalist, zero-dependency personal portfolio designed as an interactive technical article. Built entirely with semantic HTML, CSS, and Vanilla JavaScript, featuring a dynamic JSON-based architecture and system-aware dark/light modes.",
+      doodles: [
+        {
+          url: "assets/SobreMin.svg",
+          style: "top: -20px; right: -250px; width: 200px;"
+        }
+      ]
+    },
+    {
       title: "AllConnect — AI for CNC",
       category: "Sites", // Categorizing roughly based on the user's categories: Projetos de ML, Projetos Fisicos, Sites, Automações
       description: "Flagship product at Grupo Alltech. Connects a generative AI model to industrial CNC machines to interpret sensor and operational data in natural language. Current focus: predictive maintenance module using time-series data from the AllConnect platform — academic thesis in progress at UFSC."
@@ -60,7 +71,19 @@ const portfolioData = {
       description: "Automation of structural stability and aerodynamic calculations for a 3 km-apogee competition rocket at UFSC. Stack: Python, mathematical modelling, computational physics."
     }
   ],
-  awards: [
+  university: [
+    {
+      title: "Iniciação Científica — Laboratório de IA",
+      description: "Atuando em projetos de pesquisa e desenvolvimento no laboratório de Inteligência Artificial da universidade."
+    },
+    {
+      title: "Kosmos Rocketry",
+      description: "Membro da equipe de competição aeroespacial da UFSC, trabalhando no desenvolvimento de foguetes de competição."
+    },
+    {
+      title: "Etech Jr.",
+      description: "Atuação na empresa júnior, participando de projetos reais e desenvolvendo habilidades de gestão e tecnologia."
+    },
     {
       title: "Renault Transformation Day 2024",
       description: "1st Place — IS/IT & Digital category. National corporate innovation challenge promoted by Renault Group Brazil, evaluating AI and digital transformation solutions across hundreds of submissions. Recognised for the AI lead-qualification system."
@@ -106,20 +129,6 @@ const portfolioData = {
     "Social Projects for Joinville - (16x)",
     "Arduino Day -(2x)",
     "Expoinovação - (2x)"
-  ],
-  services: [
-    {
-      title: "AI & Automation Strategy",
-      description: "Developing intelligent systems to automate workflows, optimize operations, and implement AI agents into business environments."
-    },
-    {
-      title: "Data Integration & Pipelines",
-      description: "Building robust data pipelines, integrating APIs, and managing infrastructure to unlock value from complex datasets."
-    },
-    {
-      title: "Ecosystem Mapping",
-      description: "Identifying key players and opportunities within innovation ecosystems, fostering tech-driven community growth."
-    }
   ]
 };
 

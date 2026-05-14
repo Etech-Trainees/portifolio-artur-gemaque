@@ -12,40 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <p class="mt-sm">I didn’t deliberately plan this path, but I realized that each step organically led me to be part of the innovation, technology, and digital sector. Today, I am fluent in English and seeking job opportunities abroad.</p>
     `;
 
-    // Render Skills
-    const skillsContainer = document.getElementById('skills-container');
-    for (const [category, skills] of Object.entries(data.skills)) {
-        const catDiv = document.createElement('div');
-        catDiv.className = 'skill-category';
-
-        const title = document.createElement('h4');
-        title.textContent = category.toUpperCase();
-        catDiv.appendChild(title);
-
-        const list = document.createElement('div');
-        list.className = 'skill-list';
-        skills.forEach(skill => {
-            const span = document.createElement('span');
-            span.className = 'skill-tag';
-            span.textContent = skill;
-            list.appendChild(span);
-        });
-
-        catDiv.appendChild(list);
-        skillsContainer.appendChild(catDiv);
-    }
-
-    // --- Render Services ---
-    const servicesGrid = document.getElementById('services-grid');
-    data.services.forEach(service => {
-        const card = document.createElement('div');
-        card.className = 'service-card';
-        card.innerHTML = `
-            <h3>${service.title}</h3>
-            <p>${service.description}</p>
-        `;
-        servicesGrid.appendChild(card);
-    });
 
     // --- Render Projects ---
     const projectsGrid = document.getElementById('projects-grid');
@@ -92,7 +58,16 @@ document.addEventListener('DOMContentLoaded', () => {
     data.experience.forEach(exp => {
         const item = document.createElement('div');
         item.className = 'timeline-item';
+        
+        let doodlesHtml = '';
+        if (exp.doodles && exp.doodles.length > 0) {
+            exp.doodles.forEach(d => {
+                doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
+            });
+        }
+
         item.innerHTML = `
+            ${doodlesHtml}
             <div class="timeline-date">${exp.period}</div>
             <h3 class="timeline-title">${exp.role}</h3>
             <div class="timeline-subtitle">${exp.company}</div>
@@ -106,7 +81,16 @@ document.addEventListener('DOMContentLoaded', () => {
     data.education.forEach(edu => {
         const item = document.createElement('div');
         item.className = 'timeline-item';
+        
+        let doodlesHtml = '';
+        if (edu.doodles && edu.doodles.length > 0) {
+            edu.doodles.forEach(d => {
+                doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
+            });
+        }
+
         item.innerHTML = `
+            ${doodlesHtml}
             <div class="timeline-date">${edu.period}</div>
             <h3 class="timeline-title">${edu.degree}</h3>
             <div class="timeline-subtitle">${edu.institution}</div>
@@ -115,23 +99,46 @@ document.addEventListener('DOMContentLoaded', () => {
         eduTimeline.appendChild(item);
     });
 
-    // --- Render Awards & Events ---
-    const awardsList = document.getElementById('awards-list');
-    data.awards.forEach(award => {
+    // --- Render University Highlights & Events ---
+    const uniList = document.getElementById('university-list');
+    data.university.forEach(itemData => {
         const item = document.createElement('div');
-        item.className = 'award-item';
+        item.className = 'award-item'; // Reusing the same CSS class for styling
+        
+        let doodlesHtml = '';
+        if (itemData.doodles && itemData.doodles.length > 0) {
+            itemData.doodles.forEach(d => {
+                doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
+            });
+        }
+
         item.innerHTML = `
-            <h4 class="award-title">${award.title}</h4>
-            <p class="award-desc">${award.description}</p>
+            ${doodlesHtml}
+            <h4 class="award-title">${itemData.title}</h4>
+            <p class="award-desc">${itemData.description}</p>
         `;
-        awardsList.appendChild(item);
+        uniList.appendChild(item);
     });
 
     const eventsList = document.getElementById('events-list');
-    data.events.forEach(event => {
+    data.events.forEach(eventData => {
+        const isObject = typeof eventData === 'object' && eventData !== null;
+        const eventText = isObject ? eventData.text : eventData;
+        
         const item = document.createElement('div');
         item.className = 'event-item';
-        item.textContent = `> ${event}`;
+        
+        let doodlesHtml = '';
+        if (isObject && eventData.doodles && eventData.doodles.length > 0) {
+            eventData.doodles.forEach(d => {
+                doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
+            });
+        }
+
+        item.innerHTML = `
+            ${doodlesHtml}
+            <span>${eventText}</span>
+        `;
         eventsList.appendChild(item);
     });
 
@@ -160,6 +167,29 @@ document.addEventListener('DOMContentLoaded', () => {
             verticalNav.classList.add('hidden-onload');
         }
     });
+
+    // ScrollSpy for Vertical Navigation
+    const navLinks = document.querySelectorAll('.vertical-nav .nav-links a');
+    const spyOptions = {
+        root: null,
+        rootMargin: "-30% 0px -60% 0px", // Trigger when section is in upper-middle of screen
+        threshold: 0
+    };
+    const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, spyOptions);
+
+    document.querySelectorAll('section').forEach(sec => spyObserver.observe(sec));
 
     // Fade-in animations via Intersection Observer
     const observerOptions = {
@@ -191,6 +221,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     aiClose.addEventListener('click', () => {
         aiModal.classList.remove('active');
+    });
+
+    // Language Selector Logic (UI only for now)
+    const langBtns = document.querySelectorAll('.lang-btn');
+    langBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            langBtns.forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            // Logic to reload data.js with different language goes here
+        });
     });
 
     // Theme Toggle Logic
