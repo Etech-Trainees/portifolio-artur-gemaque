@@ -51,13 +51,6 @@
                 <a href="assets/cv/portugues_cv.pdf" id="cv-download-btn" class="hero-action-btn pixel-font" download="Artur_Gemaque_CV_PT.pdf">Download CV (PT)</a>
             </div>
 
-            <!-- AI Widget Placeholder -->
-            <div class="ai-widget-placeholder">
-                <button class="ai-button" id="ai-toggle">
-                    <span class="pixel-font">Ask AI</span>
-                    <div class="ai-pulse"></div>
-                </button>
-            </div>
         </section>
 
         <!-- SOBRE MIM -->
@@ -133,24 +126,6 @@
         <p class="pixel-font">© <span id="current-year"></span> Artur Gemaque. All rights reserved.</p>
     </footer>
 
-    <!-- AI Chat Modal (Hidden by default) -->
-    <div class="ai-modal" id="ai-modal">
-        <div class="ai-modal-content">
-            <div class="ai-header">
-                <h3 class="pixel-font">AG // AI Assistant</h3>
-                <button class="close-btn" id="ai-close">✕</button>
-            </div>
-            <div class="ai-chat-area">
-                <div class="ai-message">Hello! I am an AI trained on Artur's portfolio. You can ask me about his
-                    experience, projects, or skills.</div>
-            </div>
-            <div class="ai-input-area">
-                <input type="text" placeholder="Ask something..." class="ai-input">
-                <button class="ai-send pixel-font">Send</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Project Details Modal (Hidden by default) -->
     <div class="project-modal" id="project-modal">
         <div class="project-modal-backdrop" id="project-modal-backdrop"></div>
@@ -195,8 +170,8 @@
                 </div>
             </div>
             <div class="chat-input-row">
-                <input type="text" id="chat-input" class="chat-input" placeholder="Faça uma pergunta..." autocomplete="off">
-                <button class="chat-send" id="chat-send">↑</button>
+                <input type="text" id="chat-input" class="chat-input" placeholder="Ask something..." autocomplete="off">
+                <button class="chat-send pixel-font" id="chat-send">SEND</button>
             </div>
         </div>
     </div>
