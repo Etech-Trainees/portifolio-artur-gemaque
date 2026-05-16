@@ -48,12 +48,54 @@ const portfolioData = {
           "Vanilla JS"
         ],
         "link": "#",
-        "thumbnail": "assets/SideImages/P1.png",
-        "description": "Um portfólio pessoal minimalista, projetado como um artigo técnico interativo. Construído inteiramente com HTML semântico, CSS e JavaScript puro, apresentando uma arquitetura dinâmica baseada em JSON e modos claro/escuro."
+        "thumbnail": "assets/SideImages/portifolio-site.png",
+        "description": "# Portfólio pessoal \n Construindo como se fosse o caderno de um estudante. O objetivo era expor alguns dos meus trabalhos e tbm deixa uma local publico para o meu currículo, pq as vezes eu esquecia onde que eu tinha guardado ele! É isso.... esse negócio tem modo claro e escuro tá. A imagem acima foi o meu esboço inicial de como eu gostaria que fosse a primeira versão."
       },
       {
         "id": "P2",
+        "year": "2023 - 2024",
+        "madeAt": "Kosmos Rocketry",
+        "title": "Kosmos Rocketry — Structures",
+        "tags": [
+          "Python",
+          "Physics",
+          "CAD"
+        ],
+        "link": "https://www.kosmosrocketry.com.br/",
+        "thumbnail": "assets/SideImages/foguete.png",
+        "description": "Eu me envolvi mais com a parte de manufatura do foguete, estive desdes o inicio na área de modelagem e impressão 3D. Tive alguns outros papéis na equipe mas era dentro do setor de comercial onde pode trazer algumas grandes parcerias para a equipe. Ademais, foi um excelente tempo dentro da universidade, sempre irei lembrar com carinho."
+      },
+      {
+        "id": "P3",
         "year": "2024",
+        "madeAt": "Fab Lab Joinville",
+        "title": "Le Robot ARM Hackathon",
+        "tags": [
+          "Hardware",
+          "Open Source",
+          "Event"
+        ],
+        "link": "https://www.youtube.com/watch?v=D-8BeTLw0Ts",
+        "thumbnail": "assets/SideImages/hugging-face.png",
+        "description": "Organizei a edição brasileira do hackathon global LeRobot (Hugging Face / rede Fab Lab). 40 participantes, montagem de braço robótico open-source e treinamento de IA on-device. Uma das primeiras edições fora dos EUA e Europa, foi foda."
+      },
+      {
+        "id": "cafe",
+        "year": "2026",
+        "madeAt": "Personal",
+        "title": "Site da Amavê Café",
+        "tags": [
+          "Next.js",
+          "React",
+          "Typescript"
+        ],
+        "link": "https://amavecafe.com.br/",
+        "thumbnail": "assets/SideImages/amavecafe.png",
+        "description": "Site para a Amavê, uma empresa de bolos especiais. O projeto foi desenvolvido com Next.js, React e TypeScript, e possui um design moderno e responsivo. Além disso, o site possui integração com o sistema de gestão de pedidos da empresa."
+      },
+      {
+        "id": "321",
+        "year": "2025 - Present",
         "madeAt": "Grupo Alltech",
         "title": "AllConnect — AI for CNC",
         "tags": [
@@ -61,13 +103,13 @@ const portfolioData = {
           "React",
           "Python"
         ],
-        "link": "#",
-        "thumbnail": null,
-        "description": "Principal produto do Grupo Alltech. Conecta um modelo de IA generativa a máquinas CNC industriais para interpretar sensores e dados operacionais em linguagem natural. Foco atual: módulo de manutenção preditiva — tese acadêmica na UFSC."
+        "link": "https://okamura.grupoalltech.com.br/allconnect",
+        "thumbnail": "assets/SideImages/allconnect.png",
+        "description": "Produto do Grupo Alltech. Conecta um modelo de IA generativa a máquinas CNC industriais para interpretar sensores e dados operacionais em linguagem natural. Foco atual: módulo de manutenção preditiva — tese acadêmica na UFSC."
       },
       {
-        "id": "P3",
-        "year": "2025",
+        "id": "534",
+        "year": "2025 - Present",
         "madeAt": "Grupo Alltech",
         "title": "AI SDR Agent",
         "tags": [
@@ -77,36 +119,8 @@ const portfolioData = {
           "REST API"
         ],
         "link": "#",
-        "thumbnail": "assets/SideImages/P3.png",
-        "description": "Agente autônomo de vendas implantado em produção na Alltech. Utiliza modelos de linguagem para conduzir prospecções iniciais, qualificar leads e repassar contatos à equipe. Desenvolvido com Python, n8n e REST API."
-      },
-      {
-        "id": "P4",
-        "year": "2024",
-        "madeAt": "Fab Lab Joinville",
-        "title": "Le Robot ARM Hackathon",
-        "tags": [
-          "Hardware",
-          "Open Source",
-          "Event"
-        ],
-        "link": "#",
-        "thumbnail": "assets/placeholder.png",
-        "description": "Organizei a edição brasileira do hackathon global LeRobot (Hugging Face / rede Fab Lab). 40 participantes, montagem de braço robótico open-source e treinamento de IA on-device. Uma das primeiras edições fora dos EUA e Europa."
-      },
-      {
-        "id": "P5",
-        "year": "2023",
-        "madeAt": "Kosmos Rocketry",
-        "title": "Kosmos Rocketry — Structures",
-        "tags": [
-          "Python",
-          "Physics",
-          "CAD"
-        ],
-        "link": "#",
-        "thumbnail": "assets/placeholder.png",
-        "description": "Automação de cálculos de estabilidade estrutural e aerodinâmica para um foguete de competição de 3 km de apogeu na UFSC. Stack: Python, modelagem matemática, física computacional."
+        "thumbnail": "assets/SideImages/sdr.png",
+        "description": "Agente autônomo de vendas implantado em produção na Alltech. Utiliza modelos de linguagem para conduzir prospecções iniciais, qualificar leads e repassar contatos à equipe."
       }
     ],
     "education": [
@@ -117,19 +131,14 @@ const portfolioData = {
         "description": "Centro de Engenharia da Mobilidade (CEM). Atuação ativa em equipes de competição e projetos de pesquisa com foco em propulsão e sistemas autônomos.",
         "highlights": [
           {
-            "date": "2023 – Presente",
-            "title": "Iniciação Científica",
-            "description": "Pesquisa e desenvolvimento no laboratório de Inteligência Artificial da universidade."
-          },
-          {
-            "date": "2026 - Presente",
-            "title": "Etech Jr.",
-            "description": "Atuação na empresa júnior com projetos reais, gestão e tecnologia."
-          },
-          {
-            "date": "2022 – 2023",
+            "date": "2023 – 2025",
             "title": "Kosmos Rocketry",
             "description": "Desenvolvimento de foguetes de competição na UFSC."
+          },
+          {
+            "date": "2023 - 2024",
+            "title": "Global Shapers — WEF",
+            "description": "Membro curador do Hub Joinville, iniciativa do Fórum Econômico Mundial para jovens líderes."
           },
           {
             "date": "2024",
@@ -137,9 +146,14 @@ const portfolioData = {
             "description": "1º Lugar — Categoria IS/IT & Digital. Desafio nacional de inovação do Grupo Renault focado em transformação digital."
           },
           {
-            "date": "2023 - 2024",
-            "title": "Global Shapers — WEF",
-            "description": "Membro curador do Hub Joinville, iniciativa do Fórum Econômico Mundial para jovens líderes."
+            "date": "2026 - Presente",
+            "title": "Etech Jr.",
+            "description": "Atuação na empresa júnior no setor de projetos, desenvolvendo novas soluções de site."
+          },
+          {
+            "date": "2026 – Presente",
+            "title": "IC - Lab de Simulação CFD",
+            "description": "Escolha de modelos de ML para serem utilizados na predição de falha de centros de usinagem."
           }
         ]
       },
@@ -209,7 +223,7 @@ const portfolioData = {
         "INNOVATION ECOSYSTEMS"
       ],
       "email": "eng.arturgemaque@gmail.com",
-      "phone": "+55 (47) 99913-3946",
+      "phone": "+55 (47) 99133-9469",
       "location": "Joinville, SC - Brazil",
       "links": {
         "github": "https://github.com/ArturGRS",
@@ -242,38 +256,77 @@ const portfolioData = {
         "id": "P1",
         "year": "2024",
         "madeAt": "Personal",
-        "title": "Minimalist Personal Portfolio",
-        "category": "Site",
+        "title": "Personal Portfolio",
         "tags": [
           "HTML",
           "CSS",
           "Vanilla JS"
         ],
-        "link": "https://github.com/ArturGRS",
-        "thumbnail": "assets/SideImages/P1.png",
-        "description": "A highly minimalist, zero-dependency personal portfolio designed as an interactive technical article. Built entirely with semantic HTML, CSS, and Vanilla JavaScript, featuring a dynamic JSON-based architecture and system-aware dark/light modes."
+        "link": "#",
+        "thumbnail": "assets/SideImages/portifolio-site.png",
+        "description": "# Personal Portfolio \n Built like a student's notebook. The goal was to showcase some of my work and provide a public place for my resume — because I kept forgetting where I had saved it! It has light and dark modes. The image above was my initial sketch of what I wanted the first version to look like."
       },
       {
         "id": "P2",
+        "year": "2023 - 2024",
+        "madeAt": "Kosmos Rocketry",
+        "title": "Kosmos Rocketry — Structures",
+        "tags": [
+          "Python",
+          "Physics",
+          "CAD"
+        ],
+        "link": "https://www.kosmosrocketry.com.br/",
+        "thumbnail": "assets/SideImages/foguete.png",
+        "description": "I was mostly involved in the manufacturing side of the rocket, from the very beginning in 3D modelling and printing. I had other roles in the team too, particularly in the commercial sector, where I helped bring in some major partnerships. It was an excellent time at university — I will always remember it fondly."
+      },
+      {
+        "id": "P3",
         "year": "2024",
+        "madeAt": "Fab Lab Joinville",
+        "title": "Le Robot ARM Hackathon",
+        "tags": [
+          "Hardware",
+          "Open Source",
+          "Event"
+        ],
+        "link": "https://www.youtube.com/watch?v=D-8BeTLw0Ts",
+        "thumbnail": "assets/SideImages/hugging-face.png",
+        "description": "Organised the Brazil edition of the global LeRobot hackathon (Hugging Face / Fab Lab network). 40 participants, open-source robotic arm assembly and on-device AI model training. One of the first editions held outside the US and Europe."
+      },
+      {
+        "id": "cafe",
+        "year": "2026",
+        "madeAt": "Personal",
+        "title": "Amavê Café Website",
+        "tags": [
+          "Next.js",
+          "React",
+          "Typescript"
+        ],
+        "link": "https://amavecafe.com.br/",
+        "thumbnail": "assets/SideImages/amavecafe.png",
+        "description": "Website for Amavê, a specialty cake company. Built with Next.js, React and TypeScript, featuring a modern responsive design and integration with the company's order management system."
+      },
+      {
+        "id": "321",
+        "year": "2025 - Present",
         "madeAt": "Grupo Alltech",
         "title": "AllConnect — AI for CNC",
-        "category": "Enterprise",
         "tags": [
           "AI",
           "React",
           "Python"
         ],
-        "link": "#",
-        "thumbnail": "assets/placeholder.png",
-        "description": "Flagship product at Grupo Alltech. Connects a generative AI model to industrial CNC machines to interpret sensor and operational data in natural language. Current focus: predictive maintenance module using time-series data from the AllConnect platform — academic thesis in progress at UFSC."
+        "link": "https://okamura.grupoalltech.com.br/allconnect",
+        "thumbnail": "assets/SideImages/allconnect.png",
+        "description": "Grupo Alltech product. Connects a generative AI model to industrial CNC machines to interpret sensor and operational data in natural language. Current focus: predictive maintenance module — academic thesis at UFSC."
       },
       {
-        "id": "P3",
-        "year": "2025",
+        "id": "534",
+        "year": "2025 - Present",
         "madeAt": "Grupo Alltech",
         "title": "AI SDR Agent",
-        "category": "Enterprise",
         "tags": [
           "Python",
           "n8n",
@@ -281,38 +334,8 @@ const portfolioData = {
           "REST API"
         ],
         "link": "#",
-        "thumbnail": "assets/SideImages/P3.png",
-        "description": "Autonomous sales agent deployed in production at Alltech. Uses large language models to conduct first-contact outreach, qualify prospects, and route high-intent leads to the human sales team. Built with Python, n8n, and REST API integrations."
-      },
-      {
-        "id": "P4",
-        "year": "2024",
-        "madeAt": "Fab Lab Joinville",
-        "title": "Le Robot ARM Hackathon",
-        "category": "For Fun",
-        "tags": [
-          "Hardware",
-          "Open Source",
-          "Event"
-        ],
-        "link": "#",
-        "thumbnail": "assets/placeholder.png",
-        "description": "Organised the Brazil edition of the global LeRobot hackathon (Hugging Face / Fab Lab network). 40 participants, open-source robotic arm assembly and on-device AI model training. One of the first editions held outside the US and Europe."
-      },
-      {
-        "id": "P5",
-        "year": "2023",
-        "madeAt": "Kosmos Rocketry",
-        "title": "Kosmos Rocketry — Structures",
-        "category": "ML",
-        "tags": [
-          "Python",
-          "Physics",
-          "CAD"
-        ],
-        "link": "#",
-        "thumbnail": "assets/placeholder.png",
-        "description": "Automation of structural stability and aerodynamic calculations for a 3 km-apogee competition rocket at UFSC. Stack: Python, mathematical modelling, computational physics."
+        "thumbnail": "assets/SideImages/sdr.png",
+        "description": "Autonomous sales agent deployed in production at Alltech. Uses large language models to conduct first-contact outreach, qualify prospects, and route high-intent leads to the human sales team."
       }
     ],
     "education": [
@@ -323,19 +346,14 @@ const portfolioData = {
         "description": "Center of Mobility Engineering (CEM). Active in competition teams and research extension projects focused on propulsion and autonomous systems.",
         "highlights": [
           {
-            "date": "2023 – Present",
-            "title": "Iniciação Científica",
-            "description": "R&D at the university's Artificial Intelligence laboratory."
-          },
-          {
-            "date": "2026 - Present",
-            "title": "Etech Jr.",
-            "description": "Junior enterprise consultant, participating in real-world projects and technology management."
-          },
-          {
-            "date": "2022 – 2023",
+            "date": "2023 – 2025",
             "title": "Kosmos Rocketry",
-            "description": "Member of the UFSC aerospace competition team, working on the development of competition rockets."
+            "description": "Development of competition rockets at UFSC."
+          },
+          {
+            "date": "2023 - 2024",
+            "title": "Global Shapers — WEF",
+            "description": "Curator/Member of the Joinville Hub, part of the World Economic Forum's Global Shapers Community."
           },
           {
             "date": "2024",
@@ -343,9 +361,14 @@ const portfolioData = {
             "description": "1st Place — IS/IT & Digital category. National corporate innovation challenge promoted by Renault Group Brazil."
           },
           {
-            "date": "2023 - 2024",
-            "title": "Global Shapers — WEF",
-            "description": "Selected as Curator/Member of the Joinville Hub, part of the World Economic Forum’s Global Shapers Community."
+            "date": "2026 - Present",
+            "title": "Etech Jr.",
+            "description": "Working at the junior enterprise in the projects sector, developing new website solutions."
+          },
+          {
+            "date": "2026 – Present",
+            "title": "IC - CFD Simulation Lab",
+            "description": "Selection of ML models to be used for failure prediction in machining centres."
           }
         ]
       },
@@ -415,7 +438,7 @@ const portfolioData = {
         "INNOVATION ECOSYSTEMS"
       ],
       "email": "eng.arturgemaque@gmail.com",
-      "phone": "+55 (47) 99913-3946",
+      "phone": "+55 (47) 99133-9469",
       "location": "Joinville, SC - Brazil",
       "links": {
         "github": "https://github.com/ArturGRS",
@@ -440,7 +463,7 @@ const portfolioData = {
         "company": "Join.Valle",
         "role": "Stagiaire en Cartographie d'Innovation",
         "period": "Nov 2023 – Nov 2024",
-        "description": "Gestion de trois projets d'innovation simultanés avec une équipe de seulement trois personnes, incluant des programmes pour encourager l'entrepreneuriat et connecter les fondateurs émergents avec des mentors expérimentés. J'ai représenté l'institut lors des plus grands événements nationaux d'innovation."
+        "description": "J'ai participé au développement de trois projets d'innovation simultanés, notamment des programmes pour favoriser l'entrepreneuriat et connecter les fondateurs émergents à des mentors expérimentés. J'ai été invité à représenter l'institut lors d'événements d'innovation."
       }
     ],
     "projects": [
@@ -448,38 +471,77 @@ const portfolioData = {
         "id": "P1",
         "year": "2024",
         "madeAt": "Personnel",
-        "title": "Minimalist Personal Portfolio",
-        "category": "Site",
+        "title": "Portfolio Personnel",
         "tags": [
           "HTML",
           "CSS",
           "Vanilla JS"
         ],
-        "link": "https://github.com/ArturGRS",
-        "thumbnail": "assets/SideImages/P1.png",
-        "description": "Un portfolio personnel hautement minimaliste et sans dépendances, conçu comme un article technique interactif. Construit entièrement avec du HTML sémantique, du CSS et du Vanilla JavaScript, intégrant une architecture dynamique basée sur JSON et des modes clair/sombre."
+        "link": "#",
+        "thumbnail": "assets/SideImages/portifolio-site.png",
+        "description": "# Portfolio Personnel \n Conçu comme un carnet d'étudiant. L'objectif était de présenter mes projets et d'avoir un endroit public pour mon CV — parce que j'oubliais toujours où je l'avais sauvegardé ! Il dispose des modes clair et sombre. L'image ci-dessus est mon esquisse initiale."
       },
       {
         "id": "P2",
+        "year": "2023 - 2024",
+        "madeAt": "Kosmos Rocketry",
+        "title": "Kosmos Rocketry — Structures",
+        "tags": [
+          "Python",
+          "Physics",
+          "CAD"
+        ],
+        "link": "https://www.kosmosrocketry.com.br/",
+        "thumbnail": "assets/SideImages/foguete.png",
+        "description": "Je me suis principalement impliqué dans la fabrication de la fusée, notamment dans la modélisation et l'impression 3D. J'avais d'autres rôles dans l'équipe, en particulier dans le secteur commercial. Ce fut une excellente période à l'université."
+      },
+      {
+        "id": "P3",
         "year": "2024",
+        "madeAt": "Fab Lab Joinville",
+        "title": "Le Robot ARM Hackathon",
+        "tags": [
+          "Hardware",
+          "Open Source",
+          "Event"
+        ],
+        "link": "https://www.youtube.com/watch?v=D-8BeTLw0Ts",
+        "thumbnail": "assets/SideImages/hugging-face.png",
+        "description": "Organisation de l'édition brésilienne du hackathon mondial LeRobot (Hugging Face / réseau Fab Lab). 40 participants, assemblage de bras robotique open-source et entraînement de modèles d'IA sur l'appareil."
+      },
+      {
+        "id": "cafe",
+        "year": "2026",
+        "madeAt": "Personnel",
+        "title": "Site Amavê Café",
+        "tags": [
+          "Next.js",
+          "React",
+          "Typescript"
+        ],
+        "link": "https://amavecafe.com.br/",
+        "thumbnail": "assets/SideImages/amavecafe.png",
+        "description": "Site web pour Amavê, une entreprise de gâteaux spéciaux. Développé avec Next.js, React et TypeScript, avec un design moderne et réactif, et intégration au système de gestion des commandes."
+      },
+      {
+        "id": "321",
+        "year": "2025 - Présent",
         "madeAt": "Grupo Alltech",
-        "title": "AllConnect — AI for CNC",
-        "category": "Enterprise",
+        "title": "AllConnect — IA pour CNC",
         "tags": [
           "AI",
           "React",
           "Python"
         ],
-        "link": "#",
-        "thumbnail": "assets/placeholder.png",
-        "description": "Produit phare du Grupo Alltech. Connecte un modèle d'IA générative aux machines CNC industrielles pour interpréter les données des capteurs et opérationnelles en langage naturel. Focus actuel : module de maintenance prédictive."
+        "link": "https://okamura.grupoalltech.com.br/allconnect",
+        "thumbnail": "assets/SideImages/allconnect.png",
+        "description": "Produit du Grupo Alltech. Connecte un modèle d'IA générative aux machines CNC industrielles pour interpréter les données en langage naturel. Focus actuel : module de maintenance prédictive — thèse à l'UFSC."
       },
       {
-        "id": "P3",
-        "year": "2025",
+        "id": "534",
+        "year": "2025 - Présent",
         "madeAt": "Grupo Alltech",
-        "title": "AI SDR Agent",
-        "category": "Enterprise",
+        "title": "Agent SDR IA",
         "tags": [
           "Python",
           "n8n",
@@ -487,38 +549,8 @@ const portfolioData = {
           "REST API"
         ],
         "link": "#",
-        "thumbnail": "assets/SideImages/P3.png",
-        "description": "Agent de vente autonome déployé en production chez Alltech. Utilise de grands modèles de langage pour mener la prospection initiale, qualifier les leads et diriger les prospects vers l'équipe de vente humaine."
-      },
-      {
-        "id": "P4",
-        "year": "2024",
-        "madeAt": "Fab Lab Joinville",
-        "title": "Le Robot ARM Hackathon",
-        "category": "For Fun",
-        "tags": [
-          "Hardware",
-          "Open Source",
-          "Event"
-        ],
-        "link": "#",
-        "thumbnail": "assets/placeholder.png",
-        "description": "Organisation de l'édition brésilienne du hackathon mondial LeRobot (Hugging Face / réseau Fab Lab). 40 participants, assemblage de bras robotique open-source et entraînement de modèles d'IA sur l'appareil."
-      },
-      {
-        "id": "P5",
-        "year": "2023",
-        "madeAt": "Kosmos Rocketry",
-        "title": "Kosmos Rocketry — Structures",
-        "category": "ML",
-        "tags": [
-          "Python",
-          "Physics",
-          "CAD"
-        ],
-        "link": "#",
-        "thumbnail": "assets/placeholder.png",
-        "description": "Automatisation des calculs de stabilité structurelle et aérodynamique pour une fusée de compétition atteignant 3 km d'apogée à l'UFSC. Stack : Python, modélisation mathématique, physique informatique."
+        "thumbnail": "assets/SideImages/sdr.png",
+        "description": "Agent de vente autonome déployé en production chez Alltech. Utilise des grands modèles de langage pour mener la prospection initiale, qualifier les leads et les transmettre à l'équipe commerciale."
       }
     ],
     "education": [
@@ -529,29 +561,29 @@ const portfolioData = {
         "description": "Centre d'ingénierie de la mobilité (CEM). Actif dans les équipes de compétition et les projets d'extension axés sur la propulsion et les systèmes autonomes.",
         "highlights": [
           {
-            "date": "2023 – Présent",
-            "title": "Iniciação Científica",
-            "description": "R&D au laboratoire d'intelligence artificielle de l'université."
-          },
-          {
-            "date": "2026 - Présent",
-            "title": "Etech Jr.",
-            "description": "Consultant d'entreprise junior, participant à de vrais projets."
-          },
-          {
-            "date": "2022 – 2023",
+            "date": "2023 – 2025",
             "title": "Kosmos Rocketry",
-            "description": "Membre de l'équipe de compétition aérospatiale de l'UFSC."
-          },
-          {
-            "date": "2024",
-            "title": "Renault Transformation Day 2024",
-            "description": "1ère place — Catégorie IS/IT & Numérique. Défi national d'innovation d'entreprise."
+            "description": "Développement de fusées de compétition à l'UFSC."
           },
           {
             "date": "2023 - 2024",
             "title": "Global Shapers — WEF",
-            "description": "Membre du pôle de Joinville, qui fait partie de la communauté Global Shapers du Forum économique mondial."
+            "description": "Membre du pôle de Joinville, partie de la communauté Global Shapers du Forum économique mondial."
+          },
+          {
+            "date": "2024",
+            "title": "Renault Transformation Day 2024",
+            "description": "1ère place — Catégorie IS/IT & Numérique. Défi national d'innovation d'entreprise du Groupe Renault."
+          },
+          {
+            "date": "2026 - Présent",
+            "title": "Etech Jr.",
+            "description": "Travail à l'entreprise junior dans le secteur des projets, développement de nouvelles solutions web."
+          },
+          {
+            "date": "2026 – Présent",
+            "title": "IC - Laboratoire de simulation CFD",
+            "description": "Sélection de modèles ML pour la prédiction de pannes dans les centres d'usinage."
           }
         ]
       },
@@ -638,7 +670,8 @@ const uiTranslations = {
     "colMadeAt": "Feito em",
     "colBuiltWith": "Construído com",
     "colLink": "Link",
-    "linkText": "Acessar ↗"
+    "linkText": "Acessar ↗",
+    "learnMore": "Saiba mais"
   },
   "en": {
     "navAbout": "About Me",
@@ -663,7 +696,8 @@ const uiTranslations = {
     "colMadeAt": "Made at",
     "colBuiltWith": "Built with",
     "colLink": "Link",
-    "linkText": "Link ↗"
+    "linkText": "Link ↗",
+    "learnMore": "Learn more"
   },
   "fr": {
     "navAbout": "À Propos",
@@ -688,7 +722,8 @@ const uiTranslations = {
     "colMadeAt": "Fait à",
     "colBuiltWith": "Construit avec",
     "colLink": "Lien",
-    "linkText": "Lien ↗"
+    "linkText": "Lien ↗",
+    "learnMore": "En savoir plus"
   }
 };
 

@@ -1,16 +1,72 @@
 document.addEventListener('DOMContentLoaded', () => {
     function parseMarkdown(text) {
         if (!text) return '';
-        let html = text;
-        // Bold
-        html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-        // Italic
-        html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-        // Links
-        html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" style="color: var(--accent-red); text-decoration: underline;">$1</a>');
-        // Paragraphs / Newlines
-        html = html.replace(/\n\n/g, '</p><p class="mt-sm">');
-        html = '<p>' + html + '</p>';
+
+        const lines = text.split('\n');
+        let html = '';
+        let inUl = false;
+        let inBlockquote = false;
+
+        const closeUl = () => { if (inUl) { html += '</ul>'; inUl = false; } };
+        const closeBlockquote = () => { if (inBlockquote) { html += '</blockquote>'; inBlockquote = false; } };
+
+        const inline = (str) => str
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em>$1</em>')
+            .replace(/`(.*?)`/g, '<code>$1</code>')
+            .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" class="md-link">$1</a>');
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+
+            // Horizontal rule
+            if (/^---+$/.test(line.trim())) {
+                closeUl(); closeBlockquote();
+                html += '<hr class="md-hr">';
+                continue;
+            }
+
+            // Headings
+            const h3 = line.match(/^### (.+)/);
+            const h2 = line.match(/^## (.+)/);
+            const h1 = line.match(/^# (.+)/);
+            if (h1) { closeUl(); closeBlockquote(); html += `<h2 class="md-h1">${inline(h1[1])}</h2>`; continue; }
+            if (h2) { closeUl(); closeBlockquote(); html += `<h3 class="md-h2">${inline(h2[1])}</h3>`; continue; }
+            if (h3) { closeUl(); closeBlockquote(); html += `<h4 class="md-h3">${inline(h3[1])}</h4>`; continue; }
+
+            // Blockquote
+            const bq = line.match(/^> (.+)/);
+            if (bq) {
+                closeUl();
+                if (!inBlockquote) { html += '<blockquote class="md-blockquote">'; inBlockquote = true; }
+                html += `<p>${inline(bq[1])}</p>`;
+                continue;
+            } else {
+                closeBlockquote();
+            }
+
+            // Unordered list
+            const li = line.match(/^[-*] (.+)/);
+            if (li) {
+                if (!inUl) { html += '<ul class="md-ul">'; inUl = true; }
+                html += `<li>${inline(li[1])}</li>`;
+                continue;
+            } else {
+                closeUl();
+            }
+
+            // Empty line → paragraph break
+            if (line.trim() === '') {
+                html += '<br>';
+                continue;
+            }
+
+            // Normal paragraph line
+            html += `<p class="md-p">${inline(line)}</p>`;
+        }
+
+        closeUl();
+        closeBlockquote();
         return html;
     }
 
@@ -129,6 +185,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 span.textContent = tag;
                 tagsContainer.appendChild(span);
             });
+        }
+        
+        const footerEl = document.getElementById('modal-project-footer');
+        if (footerEl) {
+            const ui = window.uiTranslations[window.currentLang] || {};
+            if (project.link && project.link !== '#') {
+                footerEl.innerHTML = `<a href="${project.link}" target="_blank" class="modal-saiba-mais">${ui.learnMore || 'Saiba mais'} ↗</a>`;
+            } else {
+                footerEl.innerHTML = '';
+            }
         }
         
         projectModal.classList.add('active');

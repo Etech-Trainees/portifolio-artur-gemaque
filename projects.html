@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Projects | Artur Gemaque</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,11 +185,12 @@
                 <button class="close-btn" id="project-close">✕</button>
             </div>
             <div class="project-modal-body">
-                <div class="project-modal-image-container">
-                    <img id="modal-project-image" src="" alt="Project Architecture">
+                <div class="project-modal-image-container" id="modal-image-container">
+                    <img id="modal-project-image" src="" alt="">
                 </div>
                 <div class="project-modal-tags" id="modal-project-tags"></div>
                 <div class="project-modal-desc" id="modal-project-desc"></div>
+                <div class="project-modal-footer" id="modal-project-footer"></div>
             </div>
         </div>
     </div>
@@ -207,8 +209,10 @@
                 const ui = window.uiTranslations[window.currentLang];
                 searchInput.placeholder = ui.archiveSearch;
                 
-                projectsToRender.forEach(project => {
+                projectsToRender.forEach((project, index) => {
                     const tr = document.createElement('tr');
+                    tr.style.cursor = 'pointer';
+                    tr.dataset.projectIndex = index;
                     
                     let tagsHtml = '';
                     if (project.tags) {
@@ -217,15 +221,22 @@
                             `</div>`;
                     }
 
-                    let linkHtml = project.link && project.link !== '#' ? `<a href="${project.link}" target="_blank" class="archive-external-link">${ui.linkText}</a>` : '';
+                    let linkHtml = project.link && project.link !== '#' ? `<a href="${project.link}" target="_blank" class="archive-external-link" onclick="event.stopPropagation()">${ui.linkText}</a>` : '';
 
                     tr.innerHTML = `
                         <td class="col-year">${project.year || ''}</td>
-                        <td class="col-project" onclick="openArchiveModal('${project.id}')">${project.title}</td>
+                        <td class="col-project">${project.title}</td>
                         <td class="col-madeat">${project.madeAt || ''}</td>
                         <td class="col-builtwith">${tagsHtml}</td>
                         <td class="col-link">${linkHtml}</td>
                     `;
+                    
+                    tr.addEventListener('click', () => {
+                        if (typeof openProjectModal === 'function') {
+                            openProjectModal(project);
+                        }
+                    });
+                    
                     tableBody.appendChild(tr);
                 });
             }
