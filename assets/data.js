@@ -121,6 +121,20 @@ const portfolioData = {
         "link": "#",
         "thumbnail": "assets/SideImages/sdr.png",
         "description": "Agente autônomo de vendas implantado em produção na Alltech. Utiliza modelos de linguagem para conduzir prospecções iniciais, qualificar leads e repassar contatos à equipe."
+      },
+      {
+        "id": "renault2024",
+        "year": "2024",
+        "madeAt": "Renault Group",
+        "title": "Renault Transformation Day",
+        "tags": [
+          "IA",
+          "Innovation",
+          "Digital"
+        ],
+        "link": "https://joinville.ufsc.br/2024/10/31/equipe-da-ufsc-joinville-vence-desafio-de-inovacao-na-industria-automotiva/",
+        "thumbnail": "assets/SideImages/renault-challenge.png",
+        "description": "# 1º Lugar - Desafio IS/IT & Digital \n Venci o desafio de inovação da Renault do Brasil focado em otimizar a análise de leads usando Inteligência Artificial. O desafio envolveu aplicar inovação digital em contextos reais da indústria automotiva, onde superamos a UFPR na etapa final e apresentamos a solução para os gestores da marca."
       }
     ],
     "education": [
@@ -336,6 +350,20 @@ const portfolioData = {
         "link": "#",
         "thumbnail": "assets/SideImages/sdr.png",
         "description": "Autonomous sales agent deployed in production at Alltech. Uses large language models to conduct first-contact outreach, qualify prospects, and route high-intent leads to the human sales team."
+      },
+      {
+        "id": "renault2024",
+        "year": "2024",
+        "madeAt": "Renault Group",
+        "title": "Renault Transformation Day",
+        "tags": [
+          "AI",
+          "Innovation",
+          "Digital"
+        ],
+        "link": "https://joinville.ufsc.br/2024/10/31/equipe-da-ufsc-joinville-vence-desafio-de-inovacao-na-industria-automotiva/",
+        "thumbnail": "assets/SideImages/renault-challenge.png",
+        "description": "# 1st Place - IS/IT & Digital Challenge \n Won Renault Brazil's innovation challenge focused on optimizing lead analysis using Artificial Intelligence. The project involved applying digital innovation to real-world automotive scenarios, winning against UFPR in the finals and presenting the solution to company executives."
       }
     ],
     "education": [
@@ -551,6 +579,20 @@ const portfolioData = {
         "link": "#",
         "thumbnail": "assets/SideImages/sdr.png",
         "description": "Agent de vente autonome déployé en production chez Alltech. Utilise des grands modèles de langage pour mener la prospection initiale, qualifier les leads et les transmettre à l'équipe commerciale."
+      },
+      {
+        "id": "renault2024",
+        "year": "2024",
+        "madeAt": "Renault Group",
+        "title": "Renault Transformation Day",
+        "tags": [
+          "IA",
+          "Innovation",
+          "Digital"
+        ],
+        "link": "https://joinville.ufsc.br/2024/10/31/equipe-da-ufsc-joinville-vence-desafio-de-inovacao-na-industria-automotiva/",
+        "thumbnail": "assets/SideImages/renault-challenge.png",
+        "description": "# 1ère Place - Défi IS/IT & Digital \n J'ai remporté le défi d'innovation de Renault Brésil axé sur l'optimisation de l'analyse des leads grâce à l'IA. Le projet consistait à appliquer l'innovation numérique à des scénarios réels de l'industrie automobile, battant l'UFPR en finale et présentant la solution aux dirigeants de l'entreprise."
       }
     ],
     "education": [
