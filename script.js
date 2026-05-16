@@ -399,22 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(section);
     });
 
-    // AI Modal Toggle
-    const aiToggle = document.getElementById('ai-toggle');
-    const aiModal = document.getElementById('ai-modal');
-    const aiClose = document.getElementById('ai-close');
 
-    if (aiToggle && aiModal) {
-        aiToggle.addEventListener('click', () => {
-            aiModal.classList.toggle('active');
-        });
-    }
-
-    if (aiClose && aiModal) {
-        aiClose.addEventListener('click', () => {
-            aiModal.classList.remove('active');
-        });
-    }
 
     // Language Selector Logic (UI and CV link update)
     const langBtns = document.querySelectorAll('.lang-btn');
