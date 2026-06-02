@@ -12,7 +12,7 @@ const portfolioData = {
       "location": "Joinville, SC - Brazil",
       "links": {
         "github": "https://github.com/ArturGRS",
-        "linkedin": "https://linkedin.com/in/artur-gemaque"
+        "linkedin": "https://www.linkedin.com/in/artur-gemaque-350673284"
       },
       "intro": "Olá, meu nome é Artur. Sou estudante de Engenharia Aeroespacial na UFSC com vivência no ecossistema de inovação brasileiro. Minha experiência abrange desde o mapeamento de comunidades de startups e a organização de hackathons internacionais de robótica até a implementação de automação baseada em IA em ambientes industriais."
     },
@@ -241,7 +241,7 @@ const portfolioData = {
       "location": "Joinville, SC - Brazil",
       "links": {
         "github": "https://github.com/ArturGRS",
-        "linkedin": "https://linkedin.com/in/artur-gemaque"
+        "linkedin": "https://www.linkedin.com/in/artur-gemaque-350673284"
       },
       "intro": "Hello, my name is Artur. I am an Aerospace Engineering student at UFSC with a background in the Brazilian innovation ecosystem. My experience ranges from mapping startup communities and organizing international robotics hackathons to implementing AI-powered automation in industrial environments."
     },
@@ -470,7 +470,7 @@ const portfolioData = {
       "location": "Joinville, SC - Brazil",
       "links": {
         "github": "https://github.com/ArturGRS",
-        "linkedin": "https://linkedin.com/in/artur-gemaque"
+        "linkedin": "https://www.linkedin.com/in/artur-gemaque-350673284"
       },
       "intro": "Bonjour, je m'appelle Artur. Je suis étudiant en ingénierie aérospatiale à l'UFSC, avec une expérience dans l'écosystème d'innovation brésilien. Mon parcours va de la cartographie de communautés de startups et l'organisation de hackathons internationaux de robotique jusqu'à la mise en œuvre de l'automatisation basée sur l'IA dans des environnements industriels."
     },

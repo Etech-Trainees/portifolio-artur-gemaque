@@ -1,10 +1,10 @@
 /* Base Variables & Reset */
 :root {
-  --bg-color: #050505;
-  --text-primary: #ffffff;
-  --text-secondary: #a0a0a0;
+  --bg-color: #f5f5f5;
+  --text-primary: #1a1a1a;
+  --text-secondary: #5a5a5a;
   --accent-red: #ff3333;
-  --accent-dark: #1a1a1a;
+  --accent-dark: #e0e0e0;
   
   --font-serif: 'Playfair Display', serif;
   --font-sans: 'Inter', sans-serif;
@@ -17,18 +17,7 @@
   --spacing-xl: 8rem;
   
   --transition-normal: 0.3s ease;
-  --navbar-bg: rgba(5, 5, 5, 0.8);
-  --card-gradient-start: rgba(26, 26, 26, 0.8);
-  --card-gradient-end: rgba(5, 5, 5, 0);
-  --service-bg: rgba(26, 26, 26, 0.3);
-}
-
-body.light-mode {
-  --bg-color: #f5f5f5;
-  --text-primary: #1a1a1a;
-  --text-secondary: #5a5a5a;
-  --accent-dark: #e0e0e0;
-  --navbar-bg: rgba(245, 245, 245, 0.8);
+  --navbar-bg: rgba(245, 245, 245, 0.9);
   --card-gradient-start: rgba(230, 230, 230, 0.8);
   --card-gradient-end: rgba(255, 255, 255, 0);
   --service-bg: rgba(230, 230, 230, 0.5);
@@ -42,26 +31,19 @@ body.light-mode {
 
 html {
   scroll-behavior: smooth;
-  font-size: 14px; /* Small base font size to mimic IDE code */
+  font-size: 16px; /* Base font size */
 }
 
 body {
   background-color: var(--bg-color);
   background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px; /* Size of the grid squares */
-  color: var(--text-primary);
-  font-family: var(--font-sans); /* Changed to sans-serif for a cleaner, minimalist look */
-  line-height: 1.6; /* Tighter line height */
-  overflow-x: hidden;
-  transition: background-color var(--transition-normal), color var(--transition-normal);
-}
-
-body.light-mode {
-  background-image: 
     linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
 /* Typography */
@@ -103,9 +85,10 @@ h1, h2, h3, h4 {
   pointer-events: none; /* Allows clicking through the empty space */
 }
 
+/* Navbar is always visible — hidden-onload class no longer hides it */
 .navbar.hidden-onload {
-  transform: translateY(-100%);
-  opacity: 0;
+  transform: translateY(0);
+  opacity: 1;
 }
 
 .nav-content {
@@ -120,7 +103,7 @@ h1, h2, h3, h4 {
 
 .logo {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 3rem;
   color: var(--text-primary);
   text-decoration: none;
   font-weight: 900;
@@ -136,7 +119,7 @@ h1, h2, h3, h4 {
   display: flex;
   gap: 8px;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 1.4rem;
 }
 
 .lang-btn {
@@ -173,9 +156,10 @@ h1, h2, h3, h4 {
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
+/* Vertical nav is always visible */
 .vertical-nav.hidden-onload {
-  opacity: 0;
-  transform: translateY(-50%) translateX(-20px);
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
 }
 
 .vertical-nav .nav-links {
@@ -203,9 +187,10 @@ h1, h2, h3, h4 {
     transition: background-color var(--transition-normal), border-color var(--transition-normal), opacity 0.4s ease, transform 0.4s ease;
   }
   
+  /* Mobile: vertical nav always visible */
   .vertical-nav.hidden-onload {
-    opacity: 0;
-    transform: translateY(20px);
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .vertical-nav .nav-links {
@@ -264,23 +249,6 @@ h1, h2, h3, h4 {
   background: var(--text-primary);
 }
 
-.theme-toggle-btn {
-  background: transparent;
-  border: 1px solid var(--accent-dark);
-  color: var(--text-primary);
-  padding: 8px 16px;
-  cursor: pointer;
-  border-radius: 20px;
-  transition: all var(--transition-normal);
-  font-size: 0.8rem;
-  display: flex;
-  align-items: center;
-}
-
-.theme-toggle-btn:hover {
-  border-color: var(--accent-red);
-  color: var(--accent-red);
-}
 
 /* Hero Section - The 30/70 Rule */
 .hero-section {
@@ -297,9 +265,7 @@ h1, h2, h3, h4 {
   background-repeat: no-repeat;
 }
 
-body.light-mode .hero {
-  background-image: url('assets/HeroBack.svg');
-}
+
 
 .hero-content {
   /* 30% of the screen width for content to maintain empty space */
@@ -452,9 +418,7 @@ body.light-mode .hero {
   background: rgba(255, 255, 255, 0.02);
 }
 
-body.light-mode .project-card:hover {
-  background: rgba(0, 0, 0, 0.02);
-}
+
 
 .project-thumbnail {
   width: 100%;
@@ -758,10 +722,7 @@ body.light-mode .project-card:hover {
   transition: opacity var(--transition-normal);
 }
 
-body.light-mode .doodle {
-  /* Optional: Invert or adjust doodle opacity in light mode if they are dark SVGs */
-  opacity: 0.6;
-}
+
 
 /* Footer */
 .site-footer {
@@ -799,9 +760,7 @@ body.light-mode .doodle {
   backdrop-filter: blur(5px);
 }
 
-body.light-mode .project-modal-backdrop {
-  background: rgba(255, 255, 255, 0.8);
-}
+
 
 .project-modal-content {
   position: relative;

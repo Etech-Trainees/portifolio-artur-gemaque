@@ -435,29 +435,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Theme Toggle Logic
-    const themeToggle = document.getElementById('theme-toggle');
-    const body = document.body;
-
-    // Check saved theme or system preference
-    const savedTheme = localStorage.getItem('theme');
-    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-
-    if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
-        body.classList.add('light-mode');
-        themeToggle.innerHTML = 'Dark';
-    } else {
-        themeToggle.innerHTML = 'Light';
-    }
-
-    themeToggle.addEventListener('click', () => {
-        body.classList.toggle('light-mode');
-        if (body.classList.contains('light-mode')) {
-            localStorage.setItem('theme', 'light');
-            themeToggle.innerHTML = 'Dark';
-        } else {
-            localStorage.setItem('theme', 'dark');
-            themeToggle.innerHTML = 'Light';
-        }
-    });
 });
