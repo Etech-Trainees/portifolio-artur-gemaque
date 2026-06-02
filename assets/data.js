@@ -48,8 +48,7 @@ const portfolioData = {
           "Vanilla JS"
         ],
         "link": "#",
-        "thumbnail": "assets/SideImages/portifolio-site.png",
-        "description": "# Portfólio pessoal \n Construindo como se fosse o caderno de um estudante. O objetivo era expor alguns dos meus trabalhos e tbm deixa uma local publico para o meu currículo, pq as vezes eu esquecia onde que eu tinha guardado ele! É isso.... esse negócio tem modo claro e escuro tá. A imagem acima foi o meu esboço inicial de como eu gostaria que fosse a primeira versão."
+        "description": "# Portfólio Pessoal \n Desenvolvido com o conceito visual de um caderno de estudante. O objetivo foi criar um espaço público para apresentar meus projetos e disponibilizar meu currículo de forma acessível. O design possui tema claro e é totalmente responsivo. A imagem acima é o esboço inicial da primeira versão."
       },
       {
         "id": "P2",
@@ -62,7 +61,6 @@ const portfolioData = {
           "CAD"
         ],
         "link": "https://www.kosmosrocketry.com.br/",
-        "thumbnail": "assets/SideImages/foguete.png",
         "description": "Eu me envolvi mais com a parte de manufatura do foguete, estive desdes o inicio na área de modelagem e impressão 3D. Tive alguns outros papéis na equipe mas era dentro do setor de comercial onde pode trazer algumas grandes parcerias para a equipe. Ademais, foi um excelente tempo dentro da universidade, sempre irei lembrar com carinho."
       },
       {
@@ -76,7 +74,6 @@ const portfolioData = {
           "Event"
         ],
         "link": "https://www.youtube.com/watch?v=D-8BeTLw0Ts",
-        "thumbnail": "assets/SideImages/hugging-face.png",
         "description": "Organizei a edição brasileira do hackathon global LeRobot (Hugging Face / rede Fab Lab). 40 participantes, montagem de braço robótico open-source e treinamento de IA on-device. Uma das primeiras edições fora dos EUA e Europa, foi foda."
       },
       {
@@ -90,7 +87,6 @@ const portfolioData = {
           "Typescript"
         ],
         "link": "https://amavecafe.com.br/",
-        "thumbnail": "assets/SideImages/amavecafe.png",
         "description": "Site para a Amavê, uma empresa de bolos especiais. O projeto foi desenvolvido com Next.js, React e TypeScript, e possui um design moderno e responsivo. Além disso, o site possui integração com o sistema de gestão de pedidos da empresa."
       },
       {
@@ -104,7 +100,6 @@ const portfolioData = {
           "Python"
         ],
         "link": "https://okamura.grupoalltech.com.br/allconnect",
-        "thumbnail": "assets/SideImages/allconnect.png",
         "description": "Produto do Grupo Alltech. Conecta um modelo de IA generativa a máquinas CNC industriais para interpretar sensores e dados operacionais em linguagem natural. Foco atual: módulo de manutenção preditiva — tese acadêmica na UFSC."
       },
       {
@@ -119,7 +114,6 @@ const portfolioData = {
           "REST API"
         ],
         "link": "#",
-        "thumbnail": "assets/SideImages/sdr.png",
         "description": "Agente autônomo de vendas implantado em produção na Alltech. Utiliza modelos de linguagem para conduzir prospecções iniciais, qualificar leads e repassar contatos à equipe."
       },
       {
@@ -133,7 +127,6 @@ const portfolioData = {
           "Digital"
         ],
         "link": "https://joinville.ufsc.br/2024/10/31/equipe-da-ufsc-joinville-vence-desafio-de-inovacao-na-industria-automotiva/",
-        "thumbnail": "assets/SideImages/renault-challenge.png",
         "description": "# 1º Lugar - Desafio IS/IT & Digital \n Venci o desafio de inovação da Renault do Brasil focado em otimizar a análise de leads usando Inteligência Artificial. O desafio envolveu aplicar inovação digital em contextos reais da indústria automotiva, onde superamos a UFPR na etapa final e apresentamos a solução para os gestores da marca."
       }
     ],
@@ -277,7 +270,6 @@ const portfolioData = {
           "Vanilla JS"
         ],
         "link": "#",
-        "thumbnail": "assets/SideImages/portifolio-site.png",
         "description": "# Personal Portfolio \n Built like a student's notebook. The goal was to showcase some of my work and provide a public place for my resume — because I kept forgetting where I had saved it! It has light and dark modes. The image above was my initial sketch of what I wanted the first version to look like."
       },
       {
@@ -291,7 +283,6 @@ const portfolioData = {
           "CAD"
         ],
         "link": "https://www.kosmosrocketry.com.br/",
-        "thumbnail": "assets/SideImages/foguete.png",
         "description": "I was mostly involved in the manufacturing side of the rocket, from the very beginning in 3D modelling and printing. I had other roles in the team too, particularly in the commercial sector, where I helped bring in some major partnerships. It was an excellent time at university — I will always remember it fondly."
       },
       {
@@ -305,7 +296,6 @@ const portfolioData = {
           "Event"
         ],
         "link": "https://www.youtube.com/watch?v=D-8BeTLw0Ts",
-        "thumbnail": "assets/SideImages/hugging-face.png",
         "description": "Organised the Brazil edition of the global LeRobot hackathon (Hugging Face / Fab Lab network). 40 participants, open-source robotic arm assembly and on-device AI model training. One of the first editions held outside the US and Europe."
       },
       {
@@ -319,7 +309,6 @@ const portfolioData = {
           "Typescript"
         ],
         "link": "https://amavecafe.com.br/",
-        "thumbnail": "assets/SideImages/amavecafe.png",
         "description": "Website for Amavê, a specialty cake company. Built with Next.js, React and TypeScript, featuring a modern responsive design and integration with the company's order management system."
       },
       {
@@ -333,7 +322,6 @@ const portfolioData = {
           "Python"
         ],
         "link": "https://okamura.grupoalltech.com.br/allconnect",
-        "thumbnail": "assets/SideImages/allconnect.png",
         "description": "Grupo Alltech product. Connects a generative AI model to industrial CNC machines to interpret sensor and operational data in natural language. Current focus: predictive maintenance module — academic thesis at UFSC."
       },
       {
@@ -348,7 +336,6 @@ const portfolioData = {
           "REST API"
         ],
         "link": "#",
-        "thumbnail": "assets/SideImages/sdr.png",
         "description": "Autonomous sales agent deployed in production at Alltech. Uses large language models to conduct first-contact outreach, qualify prospects, and route high-intent leads to the human sales team."
       },
       {
@@ -362,7 +349,6 @@ const portfolioData = {
           "Digital"
         ],
         "link": "https://joinville.ufsc.br/2024/10/31/equipe-da-ufsc-joinville-vence-desafio-de-inovacao-na-industria-automotiva/",
-        "thumbnail": "assets/SideImages/renault-challenge.png",
         "description": "# 1st Place - IS/IT & Digital Challenge \n Won Renault Brazil's innovation challenge focused on optimizing lead analysis using Artificial Intelligence. The project involved applying digital innovation to real-world automotive scenarios, winning against UFPR in the finals and presenting the solution to company executives."
       }
     ],
@@ -506,7 +492,6 @@ const portfolioData = {
           "Vanilla JS"
         ],
         "link": "#",
-        "thumbnail": "assets/SideImages/portifolio-site.png",
         "description": "# Portfolio Personnel \n Conçu comme un carnet d'étudiant. L'objectif était de présenter mes projets et d'avoir un endroit public pour mon CV — parce que j'oubliais toujours où je l'avais sauvegardé ! Il dispose des modes clair et sombre. L'image ci-dessus est mon esquisse initiale."
       },
       {
@@ -520,7 +505,6 @@ const portfolioData = {
           "CAD"
         ],
         "link": "https://www.kosmosrocketry.com.br/",
-        "thumbnail": "assets/SideImages/foguete.png",
         "description": "Je me suis principalement impliqué dans la fabrication de la fusée, notamment dans la modélisation et l'impression 3D. J'avais d'autres rôles dans l'équipe, en particulier dans le secteur commercial. Ce fut une excellente période à l'université."
       },
       {
@@ -534,7 +518,6 @@ const portfolioData = {
           "Event"
         ],
         "link": "https://www.youtube.com/watch?v=D-8BeTLw0Ts",
-        "thumbnail": "assets/SideImages/hugging-face.png",
         "description": "Organisation de l'édition brésilienne du hackathon mondial LeRobot (Hugging Face / réseau Fab Lab). 40 participants, assemblage de bras robotique open-source et entraînement de modèles d'IA sur l'appareil."
       },
       {
@@ -548,7 +531,6 @@ const portfolioData = {
           "Typescript"
         ],
         "link": "https://amavecafe.com.br/",
-        "thumbnail": "assets/SideImages/amavecafe.png",
         "description": "Site web pour Amavê, une entreprise de gâteaux spéciaux. Développé avec Next.js, React et TypeScript, avec un design moderne et réactif, et intégration au système de gestion des commandes."
       },
       {
@@ -562,7 +544,6 @@ const portfolioData = {
           "Python"
         ],
         "link": "https://okamura.grupoalltech.com.br/allconnect",
-        "thumbnail": "assets/SideImages/allconnect.png",
         "description": "Produit du Grupo Alltech. Connecte un modèle d'IA générative aux machines CNC industrielles pour interpréter les données en langage naturel. Focus actuel : module de maintenance prédictive — thèse à l'UFSC."
       },
       {
@@ -577,7 +558,6 @@ const portfolioData = {
           "REST API"
         ],
         "link": "#",
-        "thumbnail": "assets/SideImages/sdr.png",
         "description": "Agent de vente autonome déployé en production chez Alltech. Utilise des grands modèles de langage pour mener la prospection initiale, qualifier les leads et les transmettre à l'équipe commerciale."
       },
       {
@@ -591,7 +571,6 @@ const portfolioData = {
           "Digital"
         ],
         "link": "https://joinville.ufsc.br/2024/10/31/equipe-da-ufsc-joinville-vence-desafio-de-inovacao-na-industria-automotiva/",
-        "thumbnail": "assets/SideImages/renault-challenge.png",
         "description": "# 1ère Place - Défi IS/IT & Digital \n J'ai remporté le défi d'innovation de Renault Brésil axé sur l'optimisation de l'analyse des leads grâce à l'IA. Le projet consistait à appliquer l'innovation numérique à des scénarios réels de l'industrie automobile, battant l'UFPR en finale et présentant la solution aux dirigeants de l'entreprise."
       }
     ],

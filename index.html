@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artur Gemaque | Portfolio</title>
+    <meta name="description"
+        content="Portfólio de Artur Gemaque — Estudante de Engenharia Aeroespacial na UFSC com experiência em IA, automação e ecossistemas de inovação.">
+    <meta property="og:title" content="Artur Gemaque | Portfolio">
+    <meta property="og:description"
+        content="Estudante de Engenharia Aeroespacial na UFSC. Experiência em IA, automação, hackathons internacionais e ecossistemas de inovação.">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +23,7 @@
 <body>
     <nav class="navbar hidden-onload">
         <div class="nav-content">
-            <a href="#hero" class="logo">AG.</a>
+
             <div class="nav-actions">
                 <div class="lang-selector pixel-font">
                     <button class="lang-btn active" data-lang="pt">PT</button>
@@ -34,52 +40,59 @@
     <nav class="vertical-nav hidden-onload">
         <ul class="nav-links">
             <li><a href="#sobre" data-i18n="navAbout">Sobre Mim</a></li>
-            <li><a href="#projetos" data-i18n="navProjects">Projetos</a></li>
             <li><a href="#trajetoria" data-i18n="navTrajectory">Trajetória</a></li>
-            <li><a href="#contato" data-i18n="navContact">Contato</a></li>
+            <li><a href="projects.html" class="nav-external" data-i18n="navProjects">Projetos <span
+                        class="nav-ext-icon">↗</span></a></li>
         </ul>
+
     </nav>
 
     <main>
         <!-- HERO SECTION -->
         <section id="hero" class="hero-section">
-            <div class="hero-content">
-                <h1 class="hero-title" id="hero-name">Loading...</h1>
-                <h2 class="hero-subtitle pixel-font" id="hero-roles">Loading...</h2>
-                <div class="hero-intro">
-                    <p id="hero-intro-text">Loading...</p>
-                </div>
-                <a href="assets/cv/portugues_cv.pdf" id="cv-download-btn" class="hero-action-btn pixel-font" download="Artur_Gemaque_CV_PT.pdf">Download CV (PT)</a>
-            </div>
 
-        </section>
-
-        <!-- SOBRE MIM -->
-        <section id="sobre" class="content-section fade-in">
-            <div class="section-container">
-                <h2 class="section-title" data-i18n="titleAbout">Sobre Mim</h2>
-                <div class="about-grid">
-                    <div class="about-text" id="about-content">
-                        <!-- Content loaded from JS -->
+            <!-- Events marquee — top band of hero -->
+            <div class="events-marquee-section">
+                <div class="stack-perspective-wrapper">
+                    <div class="events-3d-layer">
+                        <div class="stack-track" id="events-track"></div>
                     </div>
+                    <div class="stack-fade-x"></div>
+                    <div class="stack-fade-y"></div>
                 </div>
             </div>
-        </section>
 
-        <!-- PROJETOS -->
-        <section id="projetos" class="content-section fade-in">
-            <div class="section-container">
-                <h2 class="section-title" data-i18n="titleProjects">Galeria de Projetos</h2>
-
-                <div class="projects-grid" id="projects-grid">
-                    <!-- Projects loaded from JS -->
+            <!-- Photo + Info -->
+            <div class="hero-main">
+                <div class="hero-photo-wrapper">
+                    <img src="assets/eu.png" alt="Artur Gemaque" class="hero-photo" id="hero-photo"
+                        onerror="this.style.display='none';document.getElementById('hero-photo-ph').style.display='flex'">
+                    <div class="hero-photo-ph" id="hero-photo-ph">AG.</div>
                 </div>
 
-                <div class="archive-link-container">
-                    <a href="projects.html" class="archive-link pixel-font" data-i18n="viewArchive">View Full Project Archive ↗</a>
+                <div class="hero-info">
+                    <h1 class="hero-name" id="hero-name">Artur Gemaque</h1>
+                    <span class="hero-location pixel-font" id="hero-location">Joinville, SC · Brazil</span>
+                    <p class="hero-roles pixel-font" id="hero-roles">Loading...</p>
+                    <p class="hero-desc" id="hero-intro-text">Loading...</p>
+                    <a href="assets/cv/portugues_cv.pdf" id="cv-download-btn" class="hero-action-btn pixel-font"
+                        download="Artur_Gemaque_CV_PT.pdf">Download CV (PT)</a>
                 </div>
             </div>
+
+            <!-- Stack marquee — bottom band of hero -->
+            <div class="stack-marquee-section">
+                <div class="stack-perspective-wrapper">
+                    <div class="stack-3d-layer">
+                        <div class="stack-track" id="stack-track"></div>
+                    </div>
+                    <div class="stack-fade-x"></div>
+                    <div class="stack-fade-y"></div>
+                </div>
+            </div>
+
         </section>
+
 
         <!-- TRAJETÓRIA (Experiência, Prêmios, Formação) -->
         <section id="trajetoria" class="content-section fade-in">
@@ -100,60 +113,30 @@
                             <!-- Education loaded from JS -->
                         </div>
 
-                        <h2 class="section-title mt-xl" data-i18n="titleEvents">Eventos e Hackathons</h2>
-                        <div class="events-list mt-md" id="events-list">
-                            <!-- Events loaded from JS -->
-                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CONTATO -->
-        <section id="contato" class="content-section fade-in">
-            <div class="section-container">
-                <h2 class="section-title" data-i18n="titleContact">Contato</h2>
-                <div class="contact-card">
-                    <p class="contact-text" data-i18n="contactMsg">Open to relocation · Available for interviews at any time.</p>
-                    <div class="contact-links" id="contact-links">
-                        <!-- Links loaded from JS -->
-                    </div>
-                </div>
-            </div>
-        </section>
+        <!-- PROJETOS CTA -->
+        <div class="projects-cta-wrapper fade-in">
+            <a href="projects.html" class="projects-cta-btn pixel-font">
+                <span class="projects-cta-label" data-i18n="viewArchive">Ver Arquivo Completo de Projetos ↗</span>
+            </a>
+        </div>
     </main>
 
-    <footer class="site-footer">
-        <p class="pixel-font">© <span id="current-year"></span> Artur Gemaque. All rights reserved.</p>
-    </footer>
 
-    <!-- Project Details Modal (Hidden by default) -->
-    <div class="project-modal" id="project-modal">
-        <div class="project-modal-backdrop" id="project-modal-backdrop"></div>
-        <div class="project-modal-content">
-            <div class="project-modal-header">
-                <div class="project-modal-title-group">
-                    <span class="project-modal-id pixel-font" id="modal-project-id">P1</span>
-                    <h3 id="modal-project-title">Project Title</h3>
-                </div>
-                <button class="close-btn" id="project-close">✕</button>
-            </div>
-            <div class="project-modal-body">
-                <div class="project-modal-image-container" id="modal-image-container">
-                    <img id="modal-project-image" src="" alt="">
-                </div>
-                <div class="project-modal-tags" id="modal-project-tags">
-                    <!-- Tags populated via JS -->
-                </div>
-                <div class="project-modal-desc" id="modal-project-desc">
-                    <!-- Full description populated via JS -->
-                </div>
-                <div class="project-modal-footer" id="modal-project-footer">
-                    <!-- Link populated via JS -->
-                </div>
+    <footer class="site-footer">
+        <div class="footer-top">
+            <p class="footer-contact-msg" data-i18n="contactMsg">Aberto à realocação · Disponível para entrevistas a
+                qualquer momento.</p>
+            <div class="footer-links" id="contact-links">
+                <!-- Links loaded from JS -->
             </div>
         </div>
-    </div>
+        <p class="footer-copy pixel-font">© <span id="current-year"></span> Artur Gemaque. All rights reserved.</p>
+    </footer>
 
     <!-- Scripts -->
     <script src="assets/data.js"></script>

@@ -70,9 +70,36 @@ document.addEventListener('DOMContentLoaded', () => {
         return html;
     }
 
+    // --- Language Initialization & Routing ---
+    const urlParams = new URLSearchParams(window.location.search);
+    let langParam = urlParams.get('lang');
+    let savedLang = localStorage.getItem('portfolio_lang');
+    
     window.currentLang = 'pt';
+    if (langParam && ['pt', 'en', 'fr'].includes(langParam)) {
+        window.currentLang = langParam;
+        localStorage.setItem('portfolio_lang', langParam);
+    } else if (savedLang && ['pt', 'en', 'fr'].includes(savedLang)) {
+        window.currentLang = savedLang;
+    }
+
     let currentFilter = 'all';
     let data = window.portfolioData[window.currentLang];
+    
+    // Updates internal links to preserve the lang parameter
+    function updateNavigationLinks(lang) {
+        document.querySelectorAll('a').forEach(a => {
+            const href = a.getAttribute('href');
+            if (href && (href.startsWith('projects.html') || href.startsWith('index.html'))) {
+                const base = href.split('?')[0].split('#')[0];
+                const hash = href.includes('#') ? '#' + href.split('#')[1] : '';
+                a.setAttribute('href', `${base}?lang=${lang}${hash}`);
+            }
+        });
+    }
+
+    // Call it initially
+    updateNavigationLinks(window.currentLang);
 
     function renderContent() {
         data = window.portfolioData[window.currentLang];
@@ -92,66 +119,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroIntro = document.getElementById('hero-intro-text');
     if (heroIntro) heroIntro.textContent = data.personal.intro;
 
-    // --- Render About ---
-    const aboutContent = document.getElementById('about-content');
-    if (aboutContent) {
-        aboutContent.innerHTML = `
-            <p>${data.personal.intro}</p>
-            <p class="mt-sm">${ui.heroDesc}</p>
-        `;
-    }
 
 
-    // --- Render Projects ---
-    const projectsGrid = document.getElementById('projects-grid');
-
-    function renderProjects(filter = 'all') {
-        if (!projectsGrid) return;
-        projectsGrid.innerHTML = '';
-        data.projects.forEach(project => {
-            if (filter === 'all' || project.category === filter) {
-                const card = document.createElement('a'); // Using anchor for semantic clickability
-                card.className = 'project-card';
-                card.href = "#"; // Prevent default jump
-                
-                let tagsHtml = '';
-                if (project.tags) {
-                    tagsHtml = `<div class="project-tags">` + 
-                        project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('') +
-                        `</div>`;
-                }
-
-                const preview = project.description && project.description.length > 110
-                    ? project.description.slice(0, 110).trimEnd() + '…'
-                    : (project.description || '');
-
-                card.innerHTML = `
-                    <div class="project-thumbnail">
-                        <img src="${project.thumbnail || 'assets/placeholder.png'}" alt="${project.title}">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">${project.title} <span class="project-arrow">↗</span></h3>
-                        <p class="project-desc">${preview}</p>
-                    </div>
-                    <div class="project-footer">
-                        ${tagsHtml}
-                    </div>
-                `;
-                
-                // Attach Modal Event
-                card.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    openProjectModal(project);
-                });
-
-                projectsGrid.appendChild(card);
-            }
-        });
-    }
-
-    renderProjects(); // Initial render
-
-    // --- Project Modal Logic ---
+// --- Project Modal Logic ---
     const projectModal = document.getElementById('project-modal');
     const pmClose = document.getElementById('project-close');
     const pmBackdrop = document.getElementById('project-modal-backdrop');
@@ -161,18 +131,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         document.getElementById('modal-project-id').textContent = project.id || '';
         document.getElementById('modal-project-title').textContent = project.title || '';
-
-        const modalImg = document.getElementById('modal-project-image');
-        const modalImgContainer = document.getElementById('modal-image-container');
-        if (modalImg && modalImgContainer) {
-            if (project.thumbnail) {
-                modalImg.src = project.thumbnail;
-                modalImg.alt = project.title;
-                modalImgContainer.style.display = 'block';
-            } else {
-                modalImgContainer.style.display = 'none';
-            }
-        }
         
         document.getElementById('modal-project-desc').innerHTML = parseMarkdown(project.description || '');
         
@@ -212,16 +170,8 @@ document.addEventListener('DOMContentLoaded', () => {
         pmBackdrop.addEventListener('click', closeProjectModal);
     }
 
-    // Project Filtering
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            e.target.classList.add('active');
-            currentFilter = e.target.dataset.filter;
-            renderProjects(currentFilter);
-        });
-    });
+
+
 
     // --- Render Experience ---
     const expTimeline = document.getElementById('experience-timeline');
@@ -295,33 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- Render Events ---
 
-    const eventsList = document.getElementById('events-list');
-    if (eventsList) {
-        eventsList.innerHTML = '';
-        data.events.forEach(eventData => {
-            const item = document.createElement('div');
-            item.className = 'event-item';
-            
-            // Check if it's a string or object with doodles
-            const isObject = typeof eventData === 'object';
-            const eventText = isObject ? eventData.text : eventData;
-            
-            let doodlesHtml = '';
-            if (isObject && eventData.doodles && eventData.doodles.length > 0) {
-                eventData.doodles.forEach(d => {
-                    doodlesHtml += `<img src="${d.url}" class="doodle" style="${d.style}" alt="">`;
-                });
-            }
-
-            item.innerHTML = `
-                ${doodlesHtml}
-                <span>${eventText}</span>
-            `;
-            eventsList.appendChild(item);
-        });
-    }
 
     // --- Render Contact ---
     const contactLinks = document.getElementById('contact-links');
@@ -405,28 +329,47 @@ document.addEventListener('DOMContentLoaded', () => {
     const langBtns = document.querySelectorAll('.lang-btn');
     const cvDownloadBtn = document.getElementById('cv-download-btn');
     
+    function updateLanguageUI(lang) {
+        if (langBtns.length) {
+            langBtns.forEach(b => b.classList.remove('active'));
+            const activeBtn = Array.from(langBtns).find(b => b.dataset.lang === lang);
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        if (cvDownloadBtn) {
+            if (lang === 'pt') {
+                cvDownloadBtn.href = 'assets/cv/portugues_cv.pdf';
+                cvDownloadBtn.textContent = 'Download CV (PT)';
+                cvDownloadBtn.download = 'Artur_Gemaque_CV_PT.pdf';
+            } else if (lang === 'en') {
+                cvDownloadBtn.href = 'assets/cv/english_cv.pdf';
+                cvDownloadBtn.textContent = 'Download CV (EN)';
+                cvDownloadBtn.download = 'Artur_Gemaque_CV_EN.pdf';
+            } else if (lang === 'fr') {
+                cvDownloadBtn.href = 'assets/cv/french_cv.pdf';
+                cvDownloadBtn.textContent = 'Download CV (FR)';
+                cvDownloadBtn.download = 'Artur_Gemaque_CV_FR.pdf';
+            }
+        }
+    }
+
+    // Init UI on load
+    updateLanguageUI(window.currentLang);
+
     langBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
-            langBtns.forEach(b => b.classList.remove('active'));
-            const clickedBtn = e.target;
-            clickedBtn.classList.add('active');
+            const lang = e.target.dataset.lang;
+            if (lang === window.currentLang) return;
             
-            const lang = clickedBtn.dataset.lang;
-            if (cvDownloadBtn) {
-                if (lang === 'pt') {
-                    cvDownloadBtn.href = 'assets/cv/portugues_cv.pdf';
-                    cvDownloadBtn.textContent = 'Download CV (PT)';
-                    cvDownloadBtn.download = 'Artur_Gemaque_CV_PT.pdf';
-                } else if (lang === 'en') {
-                    cvDownloadBtn.href = 'assets/cv/english_cv.pdf';
-                    cvDownloadBtn.textContent = 'Download CV (EN)';
-                    cvDownloadBtn.download = 'Artur_Gemaque_CV_EN.pdf';
-                } else if (lang === 'fr') {
-                    cvDownloadBtn.href = 'assets/cv/french_cv.pdf';
-                    cvDownloadBtn.textContent = 'Download CV (FR)';
-                    cvDownloadBtn.download = 'Artur_Gemaque_CV_FR.pdf';
-                }
-            }
+            updateLanguageUI(lang);
+            
+            // Save state and update URL silently
+            localStorage.setItem('portfolio_lang', lang);
+            const newUrl = new URL(window.location);
+            newUrl.searchParams.set('lang', lang);
+            window.history.replaceState({}, '', newUrl);
+            
+            updateNavigationLinks(lang);
             
             window.currentLang = lang;
             renderContent();
@@ -435,4 +378,146 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+});
+
+/* ── Perspective Marquee — Stack Section ───────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('stack-track');
+    if (!track) return;
+
+    const STACK_ITEMS = [
+        "Python", "n8n", "React", "Next.js", "TypeScript",
+        "LangChain", "OpenAI API", "Supabase", "Docker", "Git",
+        "SQL", "Pandas", "NumPy", "Hugging Face", "RAG Pipelines",
+        "REST API", "Webhooks", "Agno Framework", "JavaScript",
+        "HTML", "CSS", "LLM Prompting", "CAD", "RPA Workflows"
+    ];
+
+    const PIXELS_PER_FRAME = 1.4;
+    const rendered = [...STACK_ITEMS, ...STACK_ITEMS, ...STACK_ITEMS];
+
+    rendered.forEach(item => {
+        const span = document.createElement('span');
+        span.className = 'stack-item';
+        span.textContent = item;
+        track.appendChild(span);
+    });
+
+    const FONT_SIZE_PX = 45;
+    const PAD_PX = 38;
+    const approxSetWidth = STACK_ITEMS.reduce(
+        (acc, item) => acc + item.length * FONT_SIZE_PX * 0.55 + PAD_PX, 0
+    );
+
+    let offset = 0;
+    let rafId = null;
+
+    function animate() {
+        offset -= PIXELS_PER_FRAME;
+        if (Math.abs(offset) >= approxSetWidth) offset += approxSetWidth;
+        track.style.transform = 'translateX(' + offset + 'px)';
+
+        const wrapper = track.parentElement && track.parentElement.parentElement;
+        if (wrapper) {
+            const wRect = wrapper.getBoundingClientRect();
+            const viewCenter = wRect.left + wRect.width / 2;
+            const halfW = wRect.width / 2;
+            const items = track.children;
+            for (let i = 0; i < items.length; i++) {
+                const el = items[i];
+                const r = el.getBoundingClientRect();
+                const elCenter = r.left + r.width / 2;
+                const norm = (elCenter - viewCenter) / halfW;
+                const dist = Math.min(1, Math.abs(norm));
+                el.style.filter  = 'blur(' + (dist * 5).toFixed(1) + 'px)';
+                el.style.opacity = (1 - dist * 0.45).toFixed(2);
+            }
+        }
+        rafId = requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            cancelAnimationFrame(rafId);
+        } else {
+            animate();
+        }
+    });
+});
+
+/* ── Perspective Marquee — Events Section ───────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('events-track');
+    if (!track) return;
+
+    // Fetch events from data
+    const langData = window.portfolioData && window.portfolioData['pt'] ? window.portfolioData['pt'].events : [];
+    
+    // Parse events to get only the name (ignore roles, dates, or counts after a dash)
+    const EVENTS_ITEMS = langData.map(event => {
+        const text = typeof event === 'object' ? event.text : event;
+        
+        // Split by em-dash, en-dash, hyphen, or opening parenthesis to get just the base name
+        const splitText = text.split(/\s*[—\-]\s*|\s*\(/)[0];
+        const name = splitText.trim();
+        
+        return { name };
+    }).filter(e => e.name);
+
+    const PIXELS_PER_FRAME = 1.4;
+    // Triple the array for seamless looping
+    const rendered = [...EVENTS_ITEMS, ...EVENTS_ITEMS, ...EVENTS_ITEMS];
+
+    rendered.forEach(item => {
+        const span = document.createElement('span');
+        span.className = 'stack-item'; // Reusing the same class for styling
+        span.textContent = item.name;
+        track.appendChild(span);
+    });
+
+    // Approximate width calculation
+    const FONT_SIZE_PX = 45;
+    const PAD_PX = 38;
+    const approxSetWidth = EVENTS_ITEMS.reduce(
+        (acc, item) => acc + item.name.length * FONT_SIZE_PX * 0.55 + PAD_PX, 0
+    );
+
+    let offset = -approxSetWidth; // Start shifted left so it can scroll right
+    let rafId = null;
+
+    function animateEvents() {
+        offset += PIXELS_PER_FRAME; // Move right
+        if (offset >= 0) offset -= approxSetWidth;
+        track.style.transform = 'translateX(' + offset + 'px)';
+
+        const wrapper = track.parentElement && track.parentElement.parentElement;
+        if (wrapper) {
+            const wRect = wrapper.getBoundingClientRect();
+            const viewCenter = wRect.left + wRect.width / 2;
+            const halfW = wRect.width / 2;
+            const items = track.children;
+            for (let i = 0; i < items.length; i++) {
+                const el = items[i];
+                const r = el.getBoundingClientRect();
+                const elCenter = r.left + r.width / 2;
+                const norm = (elCenter - viewCenter) / halfW;
+                const dist = Math.min(1, Math.abs(norm));
+                el.style.filter  = 'blur(' + (dist * 5).toFixed(1) + 'px)';
+                el.style.opacity = (1 - dist * 0.45).toFixed(2);
+            }
+        }
+        rafId = requestAnimationFrame(animateEvents);
+    }
+
+    animateEvents();
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            cancelAnimationFrame(rafId);
+        } else {
+            animateEvents();
+        }
+    });
 });
